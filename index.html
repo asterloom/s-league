@@ -82,6 +82,54 @@
   .ch .sub{font-size:12px; color:var(--muted);}
   .ch .glow{font-size:15px;}
 
+  /* Open Circuit campaign */
+  .open-strip{position:relative; isolation:isolate; overflow:hidden; margin-top:14px; padding:18px 20px; background:#151327; color:#fff; border:2px solid #d9ff4f; border-radius:7px; display:flex; align-items:center; justify-content:space-between; gap:18px; box-shadow:5px 5px 0 #ff368a;}
+  .open-strip::before{content:""; position:absolute; z-index:0; top:-80px; bottom:-80px; left:-45%; width:35%; pointer-events:none; background:linear-gradient(90deg,transparent,rgba(217,255,79,.07),rgba(255,255,255,.23),rgba(255,54,138,.12),transparent); transform:translateX(0) rotate(18deg); animation:open-sheen 7s ease-in-out infinite;}
+  .open-strip>*{position:relative; z-index:1;}
+  @keyframes open-sheen{0%,12%{transform:translateX(0) rotate(18deg)}48%,100%{transform:translateX(500%) rotate(18deg)}}
+  .open-strip .kicker{font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#d9ff4f; margin:0 0 5px;}
+  .open-strip .signal{display:inline-block; width:8px; height:8px; border-radius:50%; background:#d9ff4f; margin-right:5px; box-shadow:0 0 0 0 rgba(217,255,79,.55); animation:open-pulse 2.6s ease-out infinite;}
+  @keyframes open-pulse{0%{box-shadow:0 0 0 0 rgba(217,255,79,.55)}60%,100%{box-shadow:0 0 0 9px rgba(217,255,79,0)}}
+  .open-strip h2{font:700 1.2rem var(--display); margin:0; text-transform:uppercase;}
+  .open-strip p{font-size:13px; color:#d0d0e3; margin:4px 0 0;}
+  .open-button{font:700 14px var(--display); text-transform:uppercase; border:2px solid #151327; border-radius:5px; padding:12px 18px; background:#d9ff4f; color:#151327; cursor:pointer; box-shadow:4px 4px 0 #ff368a;}
+  .open-button:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #ff368a;}
+  .open-button:focus-visible,.open-close:focus-visible,.open-secondary:focus-visible,.open-dialog input:focus-visible,.open-dialog select:focus-visible{outline:3px solid #ff368a; outline-offset:3px}
+  .open-dialog{border:2px solid #d9ff4f; padding:0; background:#151327; color:#fff; max-width:min(660px,calc(100vw - 24px)); max-height:92vh; width:100%; border-radius:9px; overflow:auto; box-shadow:9px 9px 0 #ff368a,0 30px 80px rgba(0,0,0,.5);}
+  .open-dialog::backdrop{background:rgba(4,4,17,.83); backdrop-filter:blur(4px)}
+  .open-dialog .campaign{position:relative; overflow:hidden; padding:27px 32px 31px; background:radial-gradient(circle at 95% 20%,#a91f7b 0,#592485 26%,transparent 55%),linear-gradient(135deg,#151327 0%,#28205a 70%,#472172 100%);}
+  .open-dialog .campaign::after{content:"OPEN"; position:absolute; right:-25px; bottom:-55px; font:700 clamp(8rem,30vw,14rem)/1 var(--display); color:rgba(255,255,255,.07); transform:rotate(-12deg); pointer-events:none;}
+  .open-dialog .campaign>*{position:relative; z-index:1;}
+  .open-dialog .eyebrow{display:inline-block; font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#151327; background:#d9ff4f; padding:6px 9px; margin:0 45px 19px 0; transform:skew(-7deg);}
+  .open-dialog h2{font:700 clamp(2.35rem,9vw,4.35rem)/.94 var(--display); letter-spacing:-.04em; text-transform:uppercase; margin:0; max-width:12ch; text-shadow:3px 3px 0 #bd2682;}
+  .open-dialog .campaign .lead{color:#f0eaff; margin:18px 0 21px; max-width:43ch; font-size:15px; line-height:1.55;}
+  .open-dialog .campaign .lead b{color:#d9ff4f;}
+  .open-close{position:absolute!important; z-index:5!important; top:16px; right:16px; width:37px; height:37px; border:2px solid #fff; border-radius:50%; color:#fff; background:#151327; font-size:23px; line-height:1; cursor:pointer;}
+  .open-dialog .lower{background:#151327; padding:18px 32px 25px; border-top:2px solid #d9ff4f;}
+  .open-dialog .campaign-points{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18px; padding:0; list-style:none;}
+  .open-dialog .campaign-points li{font:700 11px var(--mono); text-transform:uppercase; color:#f3ebff; border:1px solid #6a5d83; padding:6px 8px; transform:skew(-5deg);}
+  .open-dialog .actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .open-dialog .open-secondary{font:600 13px var(--body); color:#d9ff4f; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+  .open-dialog .fine{font-size:12px; color:#c8bfd8; margin:17px 0 0;}
+  .open-dialog .form-panel,.open-dialog .result-panel{padding:26px 32px 30px; background:#151327;}
+  .open-dialog .form-kicker{color:#d9ff4f; font:700 11px var(--mono); letter-spacing:.12em; text-transform:uppercase; margin:0 40px 8px 0;}
+  .open-dialog .form-panel h2,.open-dialog .result-panel h2{font-size:clamp(1.6rem,6vw,2.25rem); max-width:none; line-height:1.1; text-shadow:none; margin-bottom:9px;}
+  .open-dialog .form-panel p,.open-dialog .result-panel p{color:#cec8dc; font-size:13px; margin:0 0 17px;}
+  .open-dialog .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .open-dialog label.field{display:block; font:700 12px var(--body); color:#f7f2ff;}
+  .open-dialog label.field input,.open-dialog label.field select{display:block; width:100%; margin-top:6px; padding:11px; border:1px solid #817895; border-radius:5px; background:#25213c; color:#fff; font:500 14px var(--body);}
+  .open-dialog input::placeholder{color:#a8a0b9;}
+  .open-dialog fieldset{border:0; padding:0; margin:17px 0 0;}
+  .open-dialog legend{font:700 12px var(--body); color:#f7f2ff; margin-bottom:8px;}
+  .open-dialog .checks{display:flex; flex-wrap:wrap; gap:8px;}
+  .open-dialog .checks label{border:1px solid #817895; border-radius:5px; padding:8px 10px; font:600 13px var(--body); cursor:pointer; color:#f3edff;}
+  .open-dialog .checks label:has(input:checked){color:#151327; background:#d9ff4f; border-color:#d9ff4f;}
+  .open-dialog .checks input{accent-color:#ff368a; margin-right:5px;}
+  .open-dialog .form-error{color:#ff96bd!important; margin:7px 0 0!important;}
+  .open-dialog .form-actions{margin-top:22px; display:flex; align-items:center; flex-wrap:wrap; gap:15px;}
+  .open-dialog .result-panel{min-height:280px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;}
+  .open-dialog .result-panel .big-mark{font:700 3.2rem var(--display); color:#d9ff4f; margin-bottom:12px;}
+
   /* tabs */
   .tabs{position:sticky; top:calc(env(safe-area-inset-top,0px) + 49px); z-index:15;
     display:flex; gap:6px; padding-block:12px; background:var(--bg); border-bottom:1px solid var(--line); margin-top:26px;
@@ -150,6 +198,14 @@
   .standings-card td{font-weight:600;}
   .standings-card td.pending{font:500 13px var(--mono); color:var(--muted);}
   .standings-card caption{caption-side:bottom; text-align:left; color:var(--muted); font-size:12px; padding:12px 8px 2px;}
+  .standings-scroll{overflow-x:auto;}
+  .standings-scroll table{min-width:570px;}
+  .standings-card .rank{color:var(--muted); width:3.5ch;}
+  .standings-card .total{color:var(--accent-ink); font-family:var(--display); font-weight:700;}
+  .individual-grid{display:grid; gap:14px;}
+  .individual-grid .standings-card table{margin-top:10px;}
+  .individual-grid .standings-card td:nth-child(2){font-weight:700;}
+  .individual-grid .club{color:var(--muted); font-size:12px; font-weight:500; margin-left:6px; white-space:nowrap;}
   .title-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px;}
   .title-card{background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:14px;}
   .title-card b{display:block; font:700 1rem var(--display);}
@@ -206,6 +262,9 @@
   footer .disc{opacity:.8;}
 
   @media (max-width:520px){
+    .open-strip{align-items:flex-start; flex-direction:column;}
+    .open-dialog .campaign,.open-dialog .lower,.open-dialog .form-panel,.open-dialog .result-panel{padding-inline:20px;}
+    .open-dialog .form-grid{grid-template-columns:1fr;}
     .promo .stats{grid-template-columns:repeat(2,1fr); row-gap:16px;}
     .promo .stat .n{font-size:1.5rem;}
     .team{min-width:0;}
@@ -214,6 +273,7 @@
     .identity .portal-label{display:none;}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion:reduce){.open-strip::before,.open-strip .signal{animation:none}}
 </style>
 </head>
 <body>
@@ -232,7 +292,7 @@
   <!-- SEASON PROMO -->
   <section class="promo" aria-label="Nova temporada">
     <div class="inner">
-      <p class="ey">Nova Temporada · 2026 <span class="live"><span class="pulse" aria-hidden="true"></span>ao vivo em breve</span></p>
+      <p class="ey">Temporada · 2026 <span class="live">Etapa 1 concluída · Yokohama</span></p>
       <h1>A corrida pelo título de Equipes recomeça.</h1>
       <p>Seis times, oito etapas, três provas por cidade. Quatro títulos em disputa — e a corrida pelo troféu de Equipes.</p>
       <div class="stats">
@@ -254,6 +314,11 @@
     </div>
   </section>
 
+  <aside class="open-strip" aria-label="Open Circuit">
+    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Inscrições abertas · Open Circuit</p><h2>Talvez seu próximo time esteja assistindo.</h2><p>Entre na pista. Mostre o que você sabe fazer.</p></div>
+    <button type="button" class="open-button" data-open-dialog>Inscreva-se ↗</button>
+  </aside>
+
   <nav class="tabs" role="tablist" aria-label="Seções">
     <button class="tab" id="t-league" role="tab" aria-selected="true" aria-controls="p-league">A Liga</button>
     <button class="tab" id="t-teams" role="tab" aria-selected="false" aria-controls="p-teams">Times</button>
@@ -273,11 +338,11 @@
           <div class="hd"><h3>Street</h3><span class="tagline">criatividade técnica</span></div>
           <p>No Street, os atletas usam a mesma pista, com rampas, escadas, corrimãos e outros obstáculos, mas <b>entram um de cada vez</b>. Cada um escolhe o próprio caminho e as manobras que vai fazer. O resultado depende da avaliação dos juízes: eles observam a dificuldade, a execução, a criatividade e o uso da pista.</p>
           <ul class="fmt">
-            <li><b>Classificatória:</b> os 12 atletas fazem duas <b>runs</b> de 60 segundos. Uma run é uma sequência de manobras pela pista; vale a melhor nota de cada atleta. Os seis com as maiores notas vão à final.</li>
-            <li><b>Final:</b> cada finalista faz mais duas runs de 60 segundos e tem quatro tentativas de <b>best trick</b>. No best trick, cada tentativa é uma manobra só; se não acertar, aquela tentativa recebe zero.</li>
-            <li><b>Quem vence:</b> somam-se a melhor run da final e os dois melhores best tricks. Cada uma dessas três notas vai de 0 a 100: o máximo é <b>300</b>, e a maior soma fica em primeiro lugar.</li>
+            <li><b>Como funciona:</b> os 12 atletas, dois por equipe, fazem duas <b>runs</b> de 60 segundos cada e têm quatro tentativas de <b>best trick</b>. A run é uma sequência de manobras pela pista; cada tentativa de best trick é uma manobra só. Todos disputam essa mesma fase, sem classificatória ou final separada.</li>
+            <li><b>Como sai a nota:</b> os juízes avaliam cada run pelo conjunto de manobras, e cada best trick individualmente. Só entram na conta a <b>melhor das duas runs</b> e os <b>dois melhores tricks</b> entre as quatro tentativas. Cada uma dessas três notas vai de 0 a 100, então o máximo é <b>300</b>.</li>
+            <li><b>Quem vence:</b> a maior soma fica em primeiro lugar. Depois que os 12 atletas terminam, a soma de cada um define as colocações, que rendem os pontos de campeonato indicados na tabela abaixo.</li>
           </ul>
-          <div class="note"><b>Em outras palavras:</b> na run vale o conjunto de manobras feito em 60 segundos; no best trick, vale uma manobra por tentativa. Por isso, um atleta ainda pode virar a disputa nas últimas tentativas.</div>
+          <div class="note"><b>Exemplo:</b> um atleta faz runs de 78 e 91, e seus dois melhores best tricks recebem 86 e 89. Sua nota na prova é <b>91 + 86 + 89 = 266</b>. Se essa for a terceira maior soma entre os 12, ele fica em 3º e recebe <b>15 pontos para o campeonato</b>.</div>
         </article>
         <article class="prova" style="--pc:var(--good)">
           <div class="hd"><h3>Race</h3><span class="tagline">velocidade e posição</span></div>
@@ -345,35 +410,82 @@
 
     <!-- ===== CLASSIFICAÇÃO ===== -->
     <section id="p-standings" role="tabpanel" aria-labelledby="t-standings" hidden>
-      <div class="season-head"><div><h2>Classificação</h2><p>A temporada ainda não começou. Os resultados e pontos serão publicados após cada etapa.</p></div><span class="status">Pré-temporada</span></div>
+      <div class="season-head"><div><h2>Classificação</h2><p>Resultados após a primeira das oito etapas, disputada em Yokohama. Os pontos de cada atleta também entram na soma de sua equipe.</p></div><span class="status">Etapa 1 de 8</span></div>
       <div class="standings-card">
         <h3>Título por Equipes</h3>
-        <p>Os pontos dos atletas nas três provas são somados para a equipe.</p>
-        <table><caption>Equipes em ordem alfabética; nenhuma posição foi definida.</caption>
-          <thead><tr><th scope="col">Equipe</th><th scope="col">Pontos</th></tr></thead>
+        <p>Cada equipe soma os pontos de seus dois atletas no Street, dois na Race e dois na Hybrid. O total será acumulado ao longo das oito etapas.</p>
+        <div class="standings-scroll"><table>
+          <caption>Classificação de equipes após a etapa de Yokohama. Sete etapas ainda serão disputadas.</caption>
+          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipe</th><th scope="col">Street</th><th scope="col">Race</th><th scope="col">Hybrid</th><th scope="col">Total</th></tr></thead>
           <tbody>
-            <tr><td>Afterdark</td><td class="pending">—</td></tr>
-            <tr><td>Arcade</td><td class="pending">—</td></tr>
-            <tr><td>Pandora</td><td class="pending">—</td></tr>
-            <tr><td>Prism</td><td class="pending">—</td></tr>
-            <tr><td>Rush</td><td class="pending">—</td></tr>
-            <tr><td>Wave</td><td class="pending">—</td></tr>
+            <tr><td class="rank">1º</td><td>Pandora</td><td>43</td><td>23</td><td>22</td><td class="total">88</td></tr>
+            <tr><td class="rank">2º</td><td>Wave</td><td>14</td><td>29</td><td>40</td><td class="total">83</td></tr>
+            <tr><td class="rank">3º</td><td>Rush</td><td>19</td><td>30</td><td>7</td><td class="total">56</td></tr>
+            <tr><td class="rank">4º</td><td>Prism</td><td>22</td><td>6</td><td>18</td><td class="total">46</td></tr>
+            <tr><td class="rank">5º</td><td>Arcade</td><td>8</td><td>8</td><td>9</td><td class="total">25</td></tr>
+            <tr><td class="rank">6º</td><td>Afterdark</td><td>1</td><td>11</td><td>11</td><td class="total">23</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
-      <h3 class="sec-h">Títulos individuais</h3>
-      <div class="title-grid">
-        <div class="title-card"><b>Street</b><span>Classificação após a etapa 1</span></div>
-        <div class="title-card"><b>Race</b><span>Classificação após a etapa 1</span></div>
-        <div class="title-card"><b>Hybrid</b><span>Classificação após a etapa 1</span></div>
+      <h3 class="sec-h">Classificação individual por prova</h3>
+      <p class="intro">Os pontos abaixo são pontos de campeonato, atribuídos pela colocação em cada prova. Como só houve uma etapa, a classificação acumulada ainda é igual ao resultado de Yokohama.</p>
+      <div class="individual-grid">
+        <div class="standings-card"><h3>Street</h3><p>Duas runs e quatro tentativas de best trick por atleta.</p>
+          <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
+            <tr><td class="rank">1º</td><td>Adam <span class="club">Pandora</span></td><td class="total">25</td></tr>
+            <tr><td class="rank">2º</td><td>Reagan <span class="club">Pandora</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">3º</td><td>Joe <span class="club">Rush</span></td><td class="total">15</td></tr>
+            <tr><td class="rank">4º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">12</td></tr>
+            <tr><td class="rank">5º</td><td>Souta <span class="club">Prism</span></td><td class="total">10</td></tr>
+            <tr><td class="rank">6º</td><td>Tôru <span class="club">Wave</span></td><td class="total">8</td></tr>
+            <tr><td class="rank">7º</td><td>Saori <span class="club">Wave</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">8º</td><td>Genji <span class="club">Arcade</span></td><td class="total">5</td></tr>
+            <tr><td class="rank">9º</td><td>Taiga <span class="club">Rush</span></td><td class="total">4</td></tr>
+            <tr><td class="rank">10º</td><td>Sora <span class="club">Arcade</span></td><td class="total">3</td></tr>
+            <tr><td class="rank">11º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">1</td></tr>
+            <tr><td class="rank">12º</td><td>Rui <span class="club">Afterdark</span></td><td class="total">0</td></tr>
+          </tbody></table>
+        </div>
+        <div class="standings-card"><h3>Race</h3><p>Duas baterias classificatórias e uma final.</p>
+          <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
+            <tr><td class="rank">1º</td><td>Snow <span class="club">Wave</span></td><td class="total">25</td></tr>
+            <tr><td class="rank">2º</td><td>Joe <span class="club">Rush</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">3º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">15</td></tr>
+            <tr><td class="rank">4º</td><td>Bianca <span class="club">Rush</span></td><td class="total">12</td></tr>
+            <tr><td class="rank">5º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">10</td></tr>
+            <tr><td class="rank">6º</td><td>Seiji <span class="club">Pandora</span></td><td class="total">8</td></tr>
+            <tr><td class="rank">7º</td><td>Ryo <span class="club">Prism</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">8º</td><td>Riku <span class="club">Arcade</span></td><td class="total">5</td></tr>
+            <tr><td class="rank">9º</td><td>Saori <span class="club">Wave</span></td><td class="total">4</td></tr>
+            <tr><td class="rank">10º</td><td>Akira <span class="club">Arcade</span></td><td class="total">3</td></tr>
+            <tr><td class="rank">11º</td><td>Zen <span class="club">Afterdark</span></td><td class="total">1</td></tr>
+            <tr><td class="rank">12º</td><td>Mei <span class="club">Prism</span></td><td class="total">0</td></tr>
+          </tbody></table>
+        </div>
+        <div class="standings-card"><h3>Hybrid</h3><p>Uma descida; a posição de chegada entra na nota final.</p>
+          <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
+            <tr><td class="rank">1º</td><td>Snow <span class="club">Wave</span></td><td class="total">25</td></tr>
+            <tr><td class="rank">2º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">3º</td><td>Reki <span class="club">Wave</span></td><td class="total">15</td></tr>
+            <tr><td class="rank">4º</td><td>Adam <span class="club">Pandora</span></td><td class="total">12</td></tr>
+            <tr><td class="rank">5º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">10</td></tr>
+            <tr><td class="rank">6º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">8</td></tr>
+            <tr><td class="rank">7º</td><td>Gou <span class="club">Rush</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">8º</td><td>Genji <span class="club">Arcade</span></td><td class="total">5</td></tr>
+            <tr><td class="rank">9º</td><td>Sora <span class="club">Arcade</span></td><td class="total">4</td></tr>
+            <tr><td class="rank">10º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">3</td></tr>
+            <tr><td class="rank">11º</td><td>Taiga <span class="club">Rush</span></td><td class="total">1</td></tr>
+            <tr><td class="rank">12º</td><td>Ryo <span class="club">Prism</span></td><td class="total">0</td></tr>
+          </tbody></table>
+        </div>
       </div>
     </section>
 
     <!-- ===== CALENDÁRIO ===== -->
     <section id="p-calendar" role="tabpanel" aria-labelledby="t-calendar" hidden>
-      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. Datas e sedes serão anunciadas pela organização.</p></div><span class="status">Datas a confirmar</span></div>
+      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. A primeira aconteceu em Yokohama; as próximas sedes e datas serão anunciadas pela organização.</p></div><span class="status">1 de 8 concluída</span></div>
       <div class="calendar-grid">
-        <div class="round"><span class="number">01</span><div><b>Etapa 1</b><small>Data e cidade a confirmar</small></div></div>
+        <div class="round"><span class="number">01</span><div><b>Yokohama · concluída</b><small>Resultados disponíveis em Classificação · data não informada</small></div></div>
         <div class="round"><span class="number">02</span><div><b>Etapa 2</b><small>Data e cidade a confirmar</small></div></div>
         <div class="round"><span class="number">03</span><div><b>Etapa 3</b><small>Data e cidade a confirmar</small></div></div>
         <div class="round"><span class="number">04</span><div><b>Etapa 4</b><small>Data e cidade a confirmar</small></div></div>
@@ -403,8 +515,8 @@
         <div class="term"><div class="term-top"><dt>Assinatura de LED</dt><span class="chip tech">tecnologia</span></div><dd>É o desenho de luzes que aparece na superfície do shape durante a prova. A iluminação faz parte do próprio skate e ajuda a reconhecer o atleta na pista, especialmente nos trechos noturnos.</dd></div>
 
         <h2 class="sec-h">Manobras e pista</h2>
-        <div class="term"><div class="term-top"><dt>Run</dt><span class="chip">prova</span></div><dd>É uma passagem de <b>60 segundos</b> pela pista de Street. O atleta escolhe por onde passar e liga várias manobras em uma sequência. Ele faz duas runs na classificatória e duas na final; em cada fase, vale a melhor nota das duas.</dd></div>
-        <div class="term"><div class="term-top"><dt>Best trick</dt><span class="chip">prova</span></div><dd>É a parte da final do Street em que cada tentativa vale por uma manobra, em vez de uma sequência inteira. O atleta tem <b>quatro tentativas</b> e pode assumir um risco maior para buscar uma nota alta. As duas melhores entram no resultado; se errar uma tentativa, ela vale zero.</dd></div>
+        <div class="term"><div class="term-top"><dt>Run</dt><span class="chip">prova</span></div><dd>É uma passagem de <b>60 segundos</b> pela pista de Street. O atleta escolhe por onde passar e liga várias manobras em uma sequência. Cada competidor faz duas runs, mas só a melhor nota das duas entra na soma com seus dois melhores best tricks.</dd></div>
+        <div class="term"><div class="term-top"><dt>Best trick</dt><span class="chip">prova</span></div><dd>É uma tentativa de fazer uma única manobra na prova de Street, em vez de uma sequência inteira. Cada atleta tem <b>quatro tentativas</b>; só as <b>duas melhores notas</b> entram na soma com sua melhor run. Uma tentativa em que o atleta erra recebe zero, mas ele ainda pode aproveitar as demais.</dd></div>
         <div class="term"><div class="term-top"><dt>Ollie</dt><span class="chip">manobra</span></div><dd>É o salto básico do skate: o atleta tira o shape do chão com os pés, sem segurá-lo com as mãos. É o movimento usado para começar muitas outras manobras e para passar por obstáculos.</dd></div>
         <div class="term"><div class="term-top"><dt>Flip</dt><span class="chip">manobra</span></div><dd>É uma família de manobras em que o shape gira no ar enquanto o atleta salta. Para acertar, ele precisa acompanhar o giro e pousar com os pés de volta sobre a prancha.</dd></div>
         <div class="term"><div class="term-top"><dt>Grind</dt><span class="chip">manobra</span></div><dd>O atleta salta sobre uma borda ou um rail e desliza por ela apoiado nos trucks do skate, em vez das rodas. Precisa manter o equilíbrio até sair do obstáculo.</dd></div>
@@ -424,10 +536,10 @@
         <div class="term"><div class="term-top"><dt>Zona técnica</dt><span class="chip comp">competição</span></div><dd>É um trecho da Hybrid com obstáculos e mais de uma forma de passar. Uma linha simples pode ser rápida; uma linha difícil pode render uma nota maior. O atleta decide quanto risco vale a pena assumir sem perder tempo demais.</dd></div>
         <div class="term"><div class="term-top"><dt>Vácuo (drafting)</dt><span class="chip comp">competição</span></div><dd>Na Race, um atleta pode seguir bem perto de quem está à frente para enfrentar menos resistência do ar. Ele aproveita esse momento para guardar velocidade e tentar uma ultrapassagem quando surgir espaço.</dd></div>
         <div class="term"><div class="term-top"><dt>Falta</dt><span class="chip comp">competição</span></div><dd>Atletas podem acabar se esbarrando quando descem juntos, especialmente na Race. Derrubar ou atingir alguém de propósito para ganhar posição é falta e pode ser punido pela organização.</dd></div>
-        <div class="term"><div class="term-top"><dt>Classificatória</dt><span class="chip comp">competição</span></div><dd>É a fase que escolhe quem vai disputar a final. No Street, os 12 atletas fazem duas runs e os seis com as melhores notas avançam. Na Race, os 12 são divididos em duas baterias; os três primeiros de cada uma vão à final.</dd></div>
+        <div class="term"><div class="term-top"><dt>Classificatória</dt><span class="chip comp">competição</span></div><dd>É a fase que escolhe quem vai disputar uma final. Na Race, os 12 atletas são divididos em duas baterias; os três primeiros de cada uma avançam. No Street e na Hybrid, todos fazem a prova e a classificação sai diretamente do resultado, sem uma final separada.</dd></div>
         <div class="term"><div class="term-top"><dt>Bateria</dt><span class="chip comp">competição</span></div><dd>É cada uma das duas corridas da classificatória da Race. Seis atletas largam juntos, e os três primeiros de cada bateria garantem uma vaga na final. Vencer a bateria também dá vantagem na posição de largada da final.</dd></div>
         <div class="term"><div class="term-top"><dt>Grid</dt><span class="chip comp">competição</span></div><dd>É a ordem em que os atletas se posicionam para largar na Race. Na final, os vencedores das baterias largam à frente. Por isso, a primeira corrida importa mesmo para quem já conseguiu se classificar.</dd></div>
-        <div class="term"><div class="term-top"><dt>Nota da prova</dt><span class="chip comp">competição</span></div><dd>No Street, os juízes dão notas às runs e aos best tricks; na final, a soma pode chegar a <b>300</b>. Na Hybrid, a nota vai de <b>0 a 100</b> e inclui a posição de chegada. Essas notas definem quem ficou em cada lugar na prova. Na Race não há nota: vale a ordem de chegada.</dd></div>
+        <div class="term"><div class="term-top"><dt>Nota da prova</dt><span class="chip comp">competição</span></div><dd>No Street, a melhor das duas runs é somada aos dois melhores best tricks entre quatro tentativas: as três notas podem chegar a <b>300</b>. Na Hybrid, a nota vai de <b>0 a 100</b> e combina manobras, escolha do percurso e posição de chegada. Essas notas ordenam os atletas na prova; os pontos do campeonato vêm depois, de acordo com a colocação. Na Race não há nota: vale a ordem de chegada.</dd></div>
         <div class="term"><div class="term-top"><dt>Pontos de campeonato</dt><span class="chip comp">competição</span></div><dd>São dados <b>depois</b> que a colocação da prova está definida. Quem fica em 1º recebe 25 pontos; quem fica em 2º recebe 18, e assim por diante. Esses pontos entram na classificação individual daquela modalidade e também na soma da equipe. Uma nota de 90 na Hybrid, por exemplo, não vira 90 pontos na temporada.</dd></div>
         <div class="term"><div class="term-top"><dt>Etapa</dt><span class="chip comp">competição</span></div><dd>É uma das oito rodadas da temporada, cada uma em uma cidade diferente. Em toda etapa acontecem Street, Race e Hybrid. As regras das provas continuam iguais, mas o desenho da pista muda de cidade para cidade.</dd></div>
         <div class="term"><div class="term-top"><dt>Open Circuit</dt><span class="chip comp">competição</span></div><dd>É a competição aberta da pré-temporada. Atletas registrados podem se inscrever para mostrar seu desempenho nas três provas e chamar a atenção dos times. Ir bem no Open pode levar a uma seletiva, mas não garante um contrato; também existem convites diretos dos times.</dd></div>
@@ -460,7 +572,85 @@
   <div class="disc">Projeto ficcional: S-League, seus times e atletas fazem parte de <b>Manual de Sobrevivência para Ômegas</b>.</div>
 </footer>
 
+<dialog class="open-dialog" id="open-dialog" aria-label="Inscrições para o Open Circuit">
+  <button class="open-close" type="button" aria-label="Fechar anúncio do Open">×</button>
+  <div id="open-campaign">
+    <div class="campaign">
+      <p class="eyebrow">● Inscrições abertas · Pré-temporada 2026</p>
+      <h2 id="open-title">Seu skate. Sua chance. O Open.</h2>
+      <p class="lead" id="open-description">Os times da S-League estão de olho na próxima temporada. <b>Mostre o que você sabe fazer.</b> Seu desempenho no Open pode render um convite para as seletivas.</p>
+    </div>
+    <div class="lower">
+      <ul class="campaign-points"><li>Street</li><li>Race</li><li>Hybrid</li><li>Uma pista para se mostrar</li></ul>
+      <div class="actions">
+        <button class="open-button" type="button" id="open-registration">Quero me inscrever ↗</button>
+        <button class="open-secondary" type="button" id="open-how">Como funciona?</button>
+      </div>
+      <p class="fine">Participar do Open pode levar a uma seletiva; a contratação depende de cada equipe.</p>
+    </div>
+  </div>
+  <div class="form-panel" id="open-form-panel" hidden>
+    <p class="form-kicker">Open Circuit · inscrição</p>
+    <h2>Agora é com você.</h2>
+    <p>Conte um pouco sobre seu skate. As respostas abaixo fazem parte de uma simulação do universo da história.</p>
+    <form id="open-form">
+      <div class="form-grid">
+        <label class="field">Nome ou apelido na pista<input name="nome" type="text" maxlength="40" autocomplete="off" placeholder="Como quer ser chamado?" required></label>
+        <label class="field">Qual é seu nível de skate?<select name="nivel" required><option value="">Selecione</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Já compito</option></select></label>
+        <label class="field">Há quanto tempo você anda?<select name="tempo" required><option value="">Selecione</option><option>Menos de 1 ano</option><option>De 1 a 3 anos</option><option>Mais de 3 anos</option></select></label>
+        <label class="field">Já participou de alguma competição?<select name="competiu" required><option value="">Selecione</option><option>Sim</option><option>Ainda não</option></select></label>
+      </div>
+      <fieldset id="open-provas"><legend>De quais provas você quer participar? <span aria-hidden="true">*</span></legend>
+        <div class="checks"><label><input type="checkbox" name="prova" value="Street">Street</label><label><input type="checkbox" name="prova" value="Race">Race</label><label><input type="checkbox" name="prova" value="Hybrid">Hybrid</label></div>
+        <p class="form-error" id="open-provas-error" hidden>Escolha pelo menos uma prova.</p>
+      </fieldset>
+      <label class="field" style="margin-top:17px">Qual é seu ponto forte na pista? <span style="font-weight:400;color:#c8bfd8">(opcional)</span><input name="forte" type="text" maxlength="100" autocomplete="off" placeholder="Técnica, velocidade, criatividade..."></label>
+      <div class="form-actions"><button class="open-button" type="submit">Enviar inscrição ↗</button><button class="open-secondary" type="button" id="open-back">Voltar ao anúncio</button></div>
+      <p class="fine">Simulação ficcional: nenhuma resposta é enviada ou armazenada.</p>
+    </form>
+  </div>
+  <div class="result-panel" id="open-result" hidden aria-live="polite">
+    <div class="big-mark" aria-hidden="true">↗</div>
+    <p class="form-kicker">Inscrição simulada · Open Circuit</p>
+    <h2 id="open-result-title">Você entrou na pista.</h2>
+    <p>Essa foi uma experiência fictícia do universo de <i>Manual de Sobrevivência para Ômegas</i>. Nenhum dado foi enviado ou guardado.</p>
+    <button class="open-secondary" id="open-again" type="button">Fazer outra simulação</button>
+  </div>
+</dialog>
+
 <script>
+  (function(){
+    var dlg=document.getElementById('open-dialog'), opener=document.querySelector('[data-open-dialog]');
+    var close=dlg.querySelector('.open-close'), how=document.getElementById('open-how');
+    var registration=document.getElementById('open-registration'), form=document.getElementById('open-form');
+    var campaign=document.getElementById('open-campaign'), panel=document.getElementById('open-form-panel'), result=document.getElementById('open-result');
+    var error=document.getElementById('open-provas-error');
+    if(!dlg || !dlg.showModal) return;
+    function show(){ campaign.hidden=false; panel.hidden=true; result.hidden=true; form.reset(); error.hidden=true; if(!dlg.open) dlg.showModal(); }
+    opener.addEventListener('click',show);
+    close.addEventListener('click',function(){dlg.close();});
+    dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close();});
+    registration.addEventListener('click',function(){campaign.hidden=true; panel.hidden=false; form.elements.nome.focus(); dlg.scrollTop=0;});
+    document.getElementById('open-back').addEventListener('click',function(){panel.hidden=true; campaign.hidden=false; dlg.scrollTop=0; registration.focus();});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var selected=form.querySelectorAll('input[name="prova"]:checked');
+      if(!selected.length){error.hidden=false;form.querySelector('input[name="prova"]').focus();return;}
+      error.hidden=true;
+      document.getElementById('open-result-title').textContent=form.elements.nome.value.trim()+', você entrou na pista.';
+      panel.hidden=true; result.hidden=false; dlg.scrollTop=0;
+    });
+    form.querySelectorAll('input[name="prova"]').forEach(function(input){input.addEventListener('change',function(){if(form.querySelector('input[name="prova"]:checked')) error.hidden=true;});});
+    document.getElementById('open-again').addEventListener('click',show);
+    how.addEventListener('click',function(){
+      dlg.close();
+      document.getElementById('t-giria').click();
+      var q=document.getElementById('q'); q.value='Open Circuit'; q.dispatchEvent(new Event('input'));
+      document.getElementById('p-giria').scrollIntoView({block:'start'});
+    });
+    try{if(!sessionStorage.getItem('sl-open-seen')){sessionStorage.setItem('sl-open-seen','1');setTimeout(show,950);}}catch(e){}
+  })();
+
   (function(){
     var root=document.documentElement, btn=document.getElementById('tgl');
     var order=['system','light','dark'], i=0;
