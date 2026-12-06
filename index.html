@@ -6,7 +6,7 @@
 <title>Portal S-League</title>
 <meta name="description" content="Portal oficial da S-League. Temporada 2026: equipes, modalidades, regulamento, classificação e calendário do circuito profissional.">
 <meta property="og:title" content="Portal S-League">
-<meta property="og:description" content="Temporada 2026: seis equipes, oito etapas e três provas por cidade. Conheça a S-League.">
+<meta property="og:description" content="Temporada 2026: cinco equipes na disputa, oito etapas e três provas por cidade. Reta final da S-League.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,10 +206,12 @@
   .individual-grid .standings-card table{margin-top:10px;}
   .individual-grid .standings-card td:nth-child(2){font-weight:700;}
   .individual-grid .club{color:var(--muted); font-size:12px; font-weight:500; margin-left:6px; white-space:nowrap;}
-  .title-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px;}
+  .title-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px;}
   .title-card{background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:14px;}
   .title-card b{display:block; font:700 1rem var(--display);}
   .title-card span{display:block; color:var(--muted); font-size:12px; margin-top:5px;}
+  .title-card .lead{font:700 1.05rem var(--display); color:var(--accent-ink); margin-top:8px;}
+  .title-card .gap{font-size:12px; color:var(--muted);}
   .calendar-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
   .round{display:flex; align-items:center; gap:15px; background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:16px; min-width:0;}
   .round .number{font:700 1.35rem var(--display); color:var(--accent-ink); min-width:2ch;}
@@ -261,6 +263,69 @@
   footer .footer-sub{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;}
   footer .disc{opacity:.8;}
 
+
+  /* comunicados */
+  .news-strip{position:relative; overflow:hidden; margin-top:14px; padding:18px 20px; background:#1b0c15; color:#fff; border:2px solid #ff2f74; border-radius:7px; display:flex; align-items:center; justify-content:space-between; gap:18px; box-shadow:5px 5px 0 #6f8dff;}
+  .news-strip .kicker{font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#ff8fb5; margin:0 0 5px;}
+  .news-strip .signal{display:inline-block; width:8px; height:8px; border-radius:50%; background:#ff2f74; margin-right:5px; box-shadow:0 0 0 0 rgba(255,47,116,.55); animation:news-pulse 2.6s ease-out infinite;}
+  @keyframes news-pulse{0%{box-shadow:0 0 0 0 rgba(255,47,116,.55)}60%,100%{box-shadow:0 0 0 9px rgba(255,47,116,0)}}
+  .news-strip h2{font:700 1.2rem var(--display); margin:0; text-transform:uppercase;}
+  .news-strip p{font-size:13px; color:#e3cdd7; margin:4px 0 0;}
+  .news-button{font:700 14px var(--display); text-transform:uppercase; border:2px solid #1b0c15; border-radius:5px; padding:12px 18px; background:#ff2f74; color:#fff; cursor:pointer; box-shadow:4px 4px 0 #6f8dff; white-space:nowrap;}
+  .news-button:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #6f8dff;}
+  .news-button:focus-visible,.news-close:focus-visible{outline:3px solid #6f8dff; outline-offset:3px;}
+  .news-dialog{border:2px solid #ff2f74; padding:0; background:var(--bg); color:var(--ink); max-width:min(660px,calc(100vw - 24px)); max-height:92vh; width:100%; border-radius:9px; overflow:auto; box-shadow:9px 9px 0 #6f8dff,0 30px 80px rgba(0,0,0,.5);}
+  .news-dialog::backdrop{background:rgba(4,4,17,.83); backdrop-filter:blur(4px);}
+  .news-body{padding:26px 24px 24px;}
+  .news-eyebrow{display:inline-block; font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#fff; background:#ff2f74; padding:6px 9px; margin:0 45px 14px 0; transform:skew(-7deg);}
+  .news-body h2{font:700 1.6rem var(--display); margin:0 0 16px;}
+  .news-close{position:absolute; top:14px; right:14px; width:37px; height:37px; border:2px solid var(--ink); border-radius:50%; color:var(--ink); background:var(--surface); font-size:23px; line-height:1; cursor:pointer;}
+  .notices{display:grid; gap:10px;}
+  .notice{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--hot); border-radius:14px; padding:14px 16px; box-shadow:0 1px 2px var(--shadow);}
+  .notice.info{border-left-color:var(--accent);}
+  .notice.disc{border-left-color:var(--good);}
+  .notice .src{font:700 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .notice .flag{font:700 10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:999px; color:var(--hot); border:1px solid color-mix(in srgb,var(--hot) 40%,var(--line)); background:color-mix(in srgb,var(--hot) 8%,transparent);}
+  .notice.info .flag{color:var(--accent-ink); border-color:color-mix(in srgb,var(--accent) 35%,var(--line)); background:color-mix(in srgb,var(--accent) 8%,transparent);}
+  .notice.disc .flag{color:var(--good); border-color:color-mix(in srgb,var(--good) 42%,var(--line)); background:color-mix(in srgb,var(--good) 9%,transparent);}
+  .notice h3{font:700 1.05rem var(--display); margin:0 0 5px; color:var(--ink);}
+  .notice p{margin:0; color:var(--muted); font-size:14px;}
+  .notice p b{color:var(--ink); font-weight:600;}
+
+  /* equipe desclassificada */
+  .team.out{opacity:.72; border-style:dashed;}
+  .team.out .sym{filter:grayscale(1);}
+  .badge-out{display:inline-block; font:700 10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--hot); border:1px solid color-mix(in srgb,var(--hot) 40%,var(--line)); border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:middle;}
+  .standings-card tr.dsq td{color:var(--muted); font-weight:500;}
+  .standings-card tr.dsq td.struck{text-decoration:line-through;}
+  .standings-card tr.dsq td.total{color:var(--hot); font:600 11px var(--mono); letter-spacing:.06em; text-transform:uppercase;}
+  .standings-card th.num,.standings-card td.num{text-align:right;}
+
+  /* resultados por etapa */
+  .etapas{display:grid; gap:10px;}
+  details.etapa{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 1px 2px var(--shadow);}
+  details.etapa summary{cursor:pointer; list-style:none; padding:14px 16px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  details.etapa summary::-webkit-details-marker{display:none;}
+  details.etapa summary b{font:700 1rem var(--display); color:var(--ink);}
+  details.etapa summary span{font:500 12px var(--mono); color:var(--muted);}
+  details.etapa summary::after{content:"+"; font:700 1.1rem var(--display); color:var(--accent-ink); margin-left:auto;}
+  details.etapa[open] summary::after{content:"–";}
+  .etapa-body{padding:0 16px 16px;}
+  .etapa-teams{font-size:13px; color:var(--muted); margin:0 0 10px;}
+  .etapa-teams b{color:var(--ink);}
+  .etapa-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .etapa-grid h4{font:700 .9rem var(--display); margin:0 0 6px; color:var(--ink);}
+  .etapa-grid ol{margin:0; padding:0; list-style:none; font-size:13px;}
+  .etapa-grid li{display:flex; gap:6px; padding:3px 0; border-bottom:1px solid var(--line);}
+  .etapa-grid li:last-child{border-bottom:none;}
+  .etapa-grid .p{color:var(--muted); min-width:3ch;}
+  .etapa-grid .a{flex:1; font-weight:600;}
+  .etapa-grid .a small{color:var(--muted); font-weight:500;}
+  .etapa-grid .v{font-family:var(--display); font-weight:700; color:var(--accent-ink);}
+  .etapa-grid li.void .a,.etapa-grid li.void .v{color:var(--muted); text-decoration:line-through;}
+  .round.done b{color:var(--ink);}
+  .round.next{border-style:dashed;}
+
   @media (max-width:520px){
     .open-strip{align-items:flex-start; flex-direction:column;}
     .open-dialog .campaign,.open-dialog .lower,.open-dialog .form-panel,.open-dialog .result-panel{padding-inline:20px;}
@@ -269,6 +334,8 @@
     .promo .stat .n{font-size:1.5rem;}
     .team{min-width:0;}
     .title-grid{grid-template-columns:1fr;}
+    .etapa-grid{grid-template-columns:1fr;}
+    .news-strip{align-items:flex-start; flex-direction:column;}
     .calendar-grid{grid-template-columns:1fr;}
     .identity .portal-label{display:none;}
   }
@@ -292,12 +359,12 @@
   <!-- SEASON PROMO -->
   <section class="promo" aria-label="Nova temporada">
     <div class="inner">
-      <p class="ey">Temporada · 2026 <span class="live">Etapa 1 concluída · Yokohama</span></p>
-      <h1>A corrida pelo título de Equipes recomeça.</h1>
-      <p>Seis times, oito etapas, três provas por cidade. Quatro títulos em disputa — e a corrida pelo troféu de Equipes.</p>
+      <p class="ey">Temporada · 2026 <span class="live"><span class="pulse" aria-hidden="true"></span>Etapa 6 concluída · Nagoya</span></p>
+      <h1>Faltam duas etapas. O título segue aberto.</h1>
+      <p>Cinco times seguem na disputa por quatro títulos. A Pandora lidera o troféu de Equipes com 523 pontos, 10 à frente da Wave.</p>
       <div class="stats">
-        <div class="stat"><div class="n">8</div><div class="l">Etapas</div></div>
-        <div class="stat"><div class="n">6</div><div class="l">Times</div></div>
+        <div class="stat"><div class="n">6/8</div><div class="l">Etapas</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">Times</div></div>
         <div class="stat"><div class="n">3</div><div class="l">Provas</div></div>
         <div class="stat"><div class="n">4</div><div class="l">Títulos</div></div>
       </div>
@@ -315,8 +382,14 @@
   </section>
 
   <aside class="open-strip" aria-label="Open Circuit">
-    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Inscrições abertas · Open Circuit</p><h2>Talvez seu próximo time esteja assistindo.</h2><p>Entre na pista. Mostre o que você sabe fazer.</p></div>
-    <button type="button" class="open-button" data-open-dialog>Inscreva-se ↗</button>
+    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Open Circuit · próxima pré-temporada</p><h2>Talvez seu próximo time esteja assistindo.</h2><p>Entre na pista. Mostre o que você sabe fazer.</p></div>
+    <button type="button" class="open-button" data-open-dialog>Pré-inscrição ↗</button>
+  </aside>
+
+
+  <aside class="news-strip" aria-label="Comunicados oficiais">
+    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Comunicado oficial · S-League</p><h2>Arcade desclassificada da temporada</h2><p>Leia também: novo formato das provas e decisão da comissão disciplinar.</p></div>
+    <button type="button" class="news-button" data-news-dialog>Ler comunicados ↗</button>
   </aside>
 
   <nav class="tabs" role="tablist" aria-label="Seções">
@@ -338,17 +411,17 @@
           <div class="hd"><h3>Street</h3><span class="tagline">criatividade técnica</span></div>
           <p>No Street, os atletas usam a mesma pista, com rampas, escadas, corrimãos e outros obstáculos, mas <b>entram um de cada vez</b>. Cada um escolhe o próprio caminho e as manobras que vai fazer. O resultado depende da avaliação dos juízes: eles observam a dificuldade, a execução, a criatividade e o uso da pista.</p>
           <ul class="fmt">
-            <li><b>Como funciona:</b> os 12 atletas, dois por equipe, fazem duas <b>runs</b> de 60 segundos cada e têm quatro tentativas de <b>best trick</b>. A run é uma sequência de manobras pela pista; cada tentativa de best trick é uma manobra só. Todos disputam essa mesma fase, sem classificatória ou final separada.</li>
+            <li><b>Como funciona:</b> os 10 atletas, dois por equipe, fazem duas <b>runs</b> de 60 segundos cada e têm quatro tentativas de <b>best trick</b>. A run é uma sequência de manobras pela pista; cada tentativa de best trick é uma manobra só. Todos disputam essa mesma fase, sem classificatória ou final separada.</li>
             <li><b>Como sai a nota:</b> os juízes avaliam cada run pelo conjunto de manobras, e cada best trick individualmente. Só entram na conta a <b>melhor das duas runs</b> e os <b>dois melhores tricks</b> entre as quatro tentativas. Cada uma dessas três notas vai de 0 a 100, então o máximo é <b>300</b>.</li>
-            <li><b>Quem vence:</b> a maior soma fica em primeiro lugar. Depois que os 12 atletas terminam, a soma de cada um define as colocações, que rendem os pontos de campeonato indicados na tabela abaixo.</li>
+            <li><b>Quem vence:</b> a maior soma fica em primeiro lugar. Depois que os 10 atletas terminam, a soma de cada um define as colocações, que rendem os pontos de campeonato indicados na tabela abaixo.</li>
           </ul>
-          <div class="note"><b>Exemplo:</b> um atleta faz runs de 78 e 91, e seus dois melhores best tricks recebem 86 e 89. Sua nota na prova é <b>91 + 86 + 89 = 266</b>. Se essa for a terceira maior soma entre os 12, ele fica em 3º e recebe <b>15 pontos para o campeonato</b>.</div>
+          <div class="note"><b>Exemplo:</b> um atleta faz runs de 78 e 91, e seus dois melhores best tricks recebem 86 e 89. Sua nota na prova é <b>91 + 86 + 89 = 266</b>. Se essa for a terceira maior soma entre os 10, ele fica em 3º e recebe <b>15 pontos para o campeonato</b>.</div>
         </article>
         <article class="prova" style="--pc:var(--good)">
           <div class="hd"><h3>Race</h3><span class="tagline">velocidade e posição</span></div>
           <p>Na Race, os atletas correm juntos por um percurso rápido, com descidas, curvas e trechos em que podem escolher caminhos diferentes. <b>Não há nota dos juízes:</b> o que conta é a posição em que cada um cruza a linha de chegada.</p>
           <ul class="fmt">
-            <li><b>Classificatória:</b> são 12 atletas, dois por time, divididos em duas <b>baterias</b> de seis. Em cada bateria, os seis largam juntos e os três primeiros a chegar avançam.</li>
+            <li><b>Classificatória:</b> são 10 atletas, dois por time, divididos em duas <b>baterias</b> de cinco. Em cada bateria, os cinco largam juntos e os três primeiros a chegar avançam.</li>
             <li><b>Final:</b> os seis classificados correm juntos no percurso principal. Os dois vencedores das baterias largam mais à frente; quem ficou em segundo larga depois, seguido por quem ficou em terceiro.</li>
             <li><b>Quem vence:</b> o primeiro a cruzar a linha de chegada na final fica em primeiro lugar. Encostar sem querer pode acontecer; derrubar alguém de propósito para ganhar posição é <b>falta</b>.</li>
           </ul>
@@ -358,7 +431,7 @@
           <div class="hd"><h3>Hybrid</h3><span class="tagline">a prova rainha</span></div>
           <p>A Hybrid mistura corrida e manobras. Os atletas precisam percorrer a pista com velocidade, mas também são avaliados pelo que fazem durante o trajeto. Há trechos rápidos e <b>zonas técnicas</b> com obstáculos e diferentes caminhos: uma rota pode ser mais fácil e rápida; outra, mais difícil e capaz de render uma nota maior.</p>
           <ul class="fmt">
-            <li><b>Prova única:</b> os 12 atletas, dois por time, largam juntos e fazem uma descida. Não há baterias nem uma final separada.</li>
+            <li><b>Prova única:</b> os 10 atletas, dois por time, largam juntos e fazem uma descida. Não há baterias nem uma final separada.</li>
             <li><b>Como sai a nota:</b> os juízes avaliam o percurso de cada atleta: técnica e dificuldade (até 35 pontos), execução das manobras (até 20) e criatividade na escolha do caminho, ou <b>linha</b> (até 20). A posição de chegada acrescenta até 25 pontos. A soma vai de <b>0 a 100</b>.</li>
             <li><b>Quem vence:</b> fica em primeiro quem terminar com a maior nota total. Chegar antes ajuda, mas só responde por 25 dos 100 pontos possíveis.</li>
           </ul>
@@ -374,22 +447,23 @@
           <tbody>
             <tr><td class="pos">1º</td><td class="pts">25</td><td class="pos">5º</td><td class="pts">10</td><td class="pos">9º</td><td class="pts">4</td></tr>
             <tr><td class="pos">2º</td><td class="pts">18</td><td class="pos">6º</td><td class="pts">8</td><td class="pos">10º</td><td class="pts">3</td></tr>
-            <tr><td class="pos">3º</td><td class="pts">15</td><td class="pos">7º</td><td class="pts">6</td><td class="pos">11º</td><td class="pts">1</td></tr>
-            <tr><td class="pos">4º</td><td class="pts">12</td><td class="pos">8º</td><td class="pts">5</td><td class="pos">12º</td><td class="pts">0</td></tr>
+            <tr><td class="pos">3º</td><td class="pts">15</td><td class="pos">7º</td><td class="pts">6</td><td class="pos"></td><td class="pts"></td></tr>
+            <tr><td class="pos">4º</td><td class="pts">12</td><td class="pos">8º</td><td class="pts">5</td><td class="pos"></td><td class="pts"></td></tr>
           </tbody>
         </table>
       </div>
+      <p class="intro" style="margin:12px 0 0; font-size:13.5px">Até a etapa 4, com seis equipes e 12 atletas por prova, a tabela ia até o 12º lugar: o 11º recebia 1 ponto, e o 12º, nenhum.</p>
       <div class="callout"><b>Como o time pontua:</b> em cada etapa, cada equipe escala dois atletas no Street, dois na Race e dois na Hybrid. Cada participação rende pontos conforme a colocação. Imagine que um time consiga 1º e 5º no Street (<b>25 + 10 = 35</b>), 2º e 6º na Race (<b>18 + 8 = 26</b>) e 3º e 4º na Hybrid (<b>15 + 12 = 27</b>). O time soma <b>88 pontos naquela etapa</b>. Na etapa seguinte, soma os novos pontos aos 88; assim por diante, até completar as oito.</div>
       <p class="intro" style="margin:14px 0 0">Ao fim das <b>oito etapas</b>, saem quatro títulos: o atleta com mais pontos acumulados em cada modalidade é campeão de Street, Race ou Hybrid. O time com mais pontos acumulados pelas seis participações em cada etapa leva o título de <b>Equipes</b>.</p>
 
       <h2 class="sec-h">Como funciona a escalação</h2>
-      <p class="intro">Cada time tem <b>cinco atletas</b> no elenco. A cada etapa, escala <b>quatro ativos e um reserva</b>. São dois representantes por prova, e cada atleta pode disputar no máximo duas das três provas. Assim, cada largada reúne 12 competidores, dois de cada equipe.</p>
+      <p class="intro">Cada time tem <b>cinco atletas</b> no elenco. A cada etapa, escala <b>quatro ativos e um reserva</b>. São dois representantes por prova, e cada atleta pode disputar no máximo duas das três provas. Com cinco equipes na disputa, cada largada reúne 10 competidores, dois de cada equipe.</p>
 
       <h2 class="sec-h">Você quer participar da S-League?</h2>
       <p class="intro" style="margin-bottom:14px">Não precisa ser famoso nem ter público. Na prática, todo atleta chega ao circuito por um destes caminhos:</p>
       <div class="steps">
         <div class="step"><div class="num" aria-hidden="true"></div><div><h4>Open Circuit</h4><p>O classificatório oficial e aberto da liga, disputado antes de cada temporada. Qualquer atleta registrado pode se inscrever, sem custo. Reúne as três provas em rodadas eliminatórias, e os melhores colocados entram no radar dos times. <b>Ou:</b> um time pode convidar diretamente um atleta que já chamou atenção, sem passar pelo classificatório.</p></div></div>
-        <div class="step"><div class="num" aria-hidden="true"></div><div><h4>Seletivas de equipe</h4><p>Os seis times testam e convocam atletas para fechar seus elencos na pré-temporada. É a etapa que decide quem assina.</p></div></div>
+        <div class="step"><div class="num" aria-hidden="true"></div><div><h4>Seletivas de equipe</h4><p>Os times testam e convocam atletas para fechar seus elencos na pré-temporada. É a etapa que decide quem assina.</p></div></div>
         <div class="step"><div class="num" aria-hidden="true"></div><div><h4>Contrato e elenco</h4><p>Assinado o vínculo, o atleta integra o elenco de cinco (quatro ativos e um reserva por etapa) e passa a pontuar pelo time.</p></div></div>
       </div>
       <div class="callout"><b>Inscrições no Open</b> abrem a cada pré-temporada no portal oficial. Para participar, o atleta precisa estar registrado, passar por uma avaliação física e usar um skate aprovado pelas regras da S-League. A fase classificatória é gratuita e aberta a atletas da base e do circuito profissional.</div>
@@ -397,104 +471,144 @@
 
     <!-- ===== TIMES ===== -->
     <section id="p-teams" role="tabpanel" aria-labelledby="t-teams" hidden>
-      <div class="season-head"><div><h2>Os seis times</h2><p>Conheça as equipes que disputam a temporada 2026.</p></div><span class="status">Temporada 2026</span></div>
+      <div class="season-head"><div><h2>Os times</h2><p>Cinco equipes seguem na disputa da temporada 2026. A Arcade foi desclassificada após a investigação de manipulação de resultados.</p></div><span class="status">5 na disputa</span></div>
       <div class="teams">
-        <div class="team"><div class="sym" aria-hidden="true">🌹</div><div><div class="n">Pandora</div><div class="cap">Capitão · Adam</div><div class="d">Atual campeã da S-League, a Pandora reúne alguns dos maiores talentos do circuito nacional e internacional. Com alto investimento, elenco de elite e uma cultura voltada para resultados, a equipe chega a cada temporada com a mesma expectativa: permanecer no topo.</div></div></div>
+        <div class="team"><div class="sym" aria-hidden="true">👑</div><div><div class="n">Pandora</div><div class="cap">Capitão · Adam</div><div class="d">Atual campeã da S-League, a Pandora reúne alguns dos maiores talentos do circuito nacional e internacional. Com alto investimento, elenco de elite e uma cultura voltada para resultados, a equipe chega a cada temporada com a mesma expectativa: permanecer no topo.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">🌊</div><div><div class="n">Wave</div><div class="cap">Capitão · Snow</div><div class="d">A Wave combina velocidade, técnica e versatilidade em um elenco capaz de competir em diferentes modalidades. Conhecida por grandes desempenhos individuais, a equipe entra na nova temporada em busca de maior consistência e força coletiva.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">💎</div><div><div class="n">Prism</div><div class="cap">Capitão · Cherry</div><div class="d">Precisão, estratégia e inovação definem a Prism. A equipe aposta em preparação técnica rigorosa e leitura de pista para transformar pequenos detalhes em vantagem, mantendo um dos estilos mais controlados e refinados da S-League.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">🐍</div><div><div class="n">Rush</div><div class="cap">Capitão · Joe</div><div class="d">Potência, intensidade e coragem fazem parte da identidade da Rush. É uma equipe agressiva na pista, que prefere assumir riscos e disputar espaço a esperar pelo erro dos adversários.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">🦇</div><div><div class="n">Afterdark</div><div class="cap">Capitão · Shadow</div><div class="d">A Afterdark transformou competição em espetáculo. Com uma identidade visual marcante e um estilo ousado e imprevisível, a equipe é conhecida por performances que chamam atenção antes, durante e depois da largada.</div></div></div>
-        <div class="team"><div class="sym" aria-hidden="true">👾</div><div><div class="n">Arcade</div><div class="cap">Capitão · Genji</div><div class="d">A Arcade construiu sua reputação apostando em desenvolvimento, experiência e trabalho coletivo. Sem depender de grandes contratações, a equipe valoriza talentos em crescimento e costuma surpreender adversários quando menos se espera.</div></div></div>
+        <div class="team out"><div class="sym" aria-hidden="true">👾</div><div><div class="n">Arcade <span class="badge-out">Desclassificada</span></div><div class="cap">Ex-capitão · Genji (banido)</div><div class="d">Desclassificada da temporada 2026 depois que a S-League confirmou um esquema de intimidação e pagamento a atletas de outras equipes. Todos os pontos da Arcade foram anulados. As categorias de base seguem funcionando normalmente.</div></div></div>
       </div>
     </section>
 
     <!-- ===== CLASSIFICAÇÃO ===== -->
     <section id="p-standings" role="tabpanel" aria-labelledby="t-standings" hidden>
-      <div class="season-head"><div><h2>Classificação</h2><p>Resultados após a primeira das oito etapas, disputada em Yokohama. Os pontos de cada atleta também entram na soma de sua equipe.</p></div><span class="status">Etapa 1 de 8</span></div>
+      <div class="season-head"><div><h2>Classificação</h2><p>Resultados após seis das oito etapas. Os pontos de cada atleta também entram na soma da sua equipe.</p></div><span class="status">Etapa 6 de 8</span></div>
       <div class="standings-card">
         <h3>Título por Equipes</h3>
-        <p>Cada equipe soma os pontos de seus dois atletas no Street, dois na Race e dois na Hybrid. O total será acumulado ao longo das oito etapas.</p>
+        <p>Cada equipe soma os pontos de seus dois atletas no Street, dois na Race e dois na Hybrid, etapa por etapa.</p>
         <div class="standings-scroll"><table>
-          <caption>Classificação de equipes após a etapa de Yokohama. Sete etapas ainda serão disputadas.</caption>
-          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipe</th><th scope="col">Street</th><th scope="col">Race</th><th scope="col">Hybrid</th><th scope="col">Total</th></tr></thead>
+          <caption>Classificação de equipes após a etapa de Nagoya. A Arcade foi desclassificada e seus pontos das etapas 1 a 4 foram anulados.</caption>
+          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipe</th><th scope="col" class="num">E1</th><th scope="col" class="num">E2</th><th scope="col" class="num">E3</th><th scope="col" class="num">E4</th><th scope="col" class="num">E5</th><th scope="col" class="num">E6</th><th scope="col">Total</th></tr></thead>
           <tbody>
-            <tr><td class="rank">1º</td><td>Pandora</td><td>43</td><td>23</td><td>22</td><td class="total">88</td></tr>
-            <tr><td class="rank">2º</td><td>Wave</td><td>14</td><td>29</td><td>40</td><td class="total">83</td></tr>
-            <tr><td class="rank">3º</td><td>Rush</td><td>19</td><td>30</td><td>7</td><td class="total">56</td></tr>
-            <tr><td class="rank">4º</td><td>Prism</td><td>22</td><td>6</td><td>18</td><td class="total">46</td></tr>
-            <tr><td class="rank">5º</td><td>Arcade</td><td>8</td><td>8</td><td>9</td><td class="total">25</td></tr>
-            <tr><td class="rank">6º</td><td>Afterdark</td><td>1</td><td>11</td><td>11</td><td class="total">23</td></tr>
+            <tr><td class="rank">1º</td><td>Pandora</td><td class="num">88</td><td class="num">95</td><td class="num">86</td><td class="num">86</td><td class="num">86</td><td class="num">82</td><td class="total">523</td></tr>
+            <tr><td class="rank">2º</td><td>Wave</td><td class="num">83</td><td class="num">93</td><td class="num">78</td><td class="num">99</td><td class="num">76</td><td class="num">84</td><td class="total">513</td></tr>
+            <tr><td class="rank">3º</td><td>Rush</td><td class="num">56</td><td class="num">46</td><td class="num">42</td><td class="num">45</td><td class="num">64</td><td class="num">68</td><td class="total">321</td></tr>
+            <tr><td class="rank">4º</td><td>Prism</td><td class="num">46</td><td class="num">38</td><td class="num">54</td><td class="num">45</td><td class="num">59</td><td class="num">61</td><td class="total">303</td></tr>
+            <tr><td class="rank">5º</td><td>Afterdark</td><td class="num">23</td><td class="num">21</td><td class="num">23</td><td class="num">13</td><td class="num">33</td><td class="num">23</td><td class="total">136</td></tr>
+            <tr class="dsq"><td class="rank">—</td><td>Arcade</td><td class="num struck">25</td><td class="num struck">28</td><td class="num struck">38</td><td class="num struck">33</td><td class="num">—</td><td class="num">—</td><td class="total">anulado</td></tr>
           </tbody>
         </table></div>
       </div>
+
+      <h3 class="sec-h">Líderes dos títulos</h3>
+      <div class="title-grid">
+        <div class="title-card"><b>Equipes</b><div class="lead">Pandora · 523</div><span class="gap">Wave a 10 pontos</span></div>
+        <div class="title-card"><b>Street</b><div class="lead">Adam · 133</div><span class="gap">Cherry Blossom a 41 pontos</span></div>
+        <div class="title-card"><b>Race</b><div class="lead">Joe · 110</div><span class="gap">Snow a 10 pontos</span></div>
+        <div class="title-card"><b>Hybrid</b><div class="lead">Reki · 110</div><span class="gap">Adam a 4 pontos</span></div>
+      </div>
+
       <h3 class="sec-h">Classificação individual por prova</h3>
-      <p class="intro">Os pontos abaixo são pontos de campeonato, atribuídos pela colocação em cada prova. Como só houve uma etapa, a classificação acumulada ainda é igual ao resultado de Yokohama.</p>
+      <p class="intro">Pontos de campeonato acumulados em cada prova até a etapa 6. Os pontos dos atletas da Arcade foram anulados e não aparecem aqui. As colocações dos demais atletas nas etapas 1 a 4 continuam valendo como foram disputadas.</p>
       <div class="individual-grid">
         <div class="standings-card"><h3>Street</h3><p>Duas runs e quatro tentativas de best trick por atleta.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Adam <span class="club">Pandora</span></td><td class="total">25</td></tr>
-            <tr><td class="rank">2º</td><td>Reagan <span class="club">Pandora</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">3º</td><td>Joe <span class="club">Rush</span></td><td class="total">15</td></tr>
-            <tr><td class="rank">4º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">12</td></tr>
-            <tr><td class="rank">5º</td><td>Souta <span class="club">Prism</span></td><td class="total">10</td></tr>
-            <tr><td class="rank">6º</td><td>Tôru <span class="club">Wave</span></td><td class="total">8</td></tr>
-            <tr><td class="rank">7º</td><td>Saori <span class="club">Wave</span></td><td class="total">6</td></tr>
-            <tr><td class="rank">8º</td><td>Genji <span class="club">Arcade</span></td><td class="total">5</td></tr>
-            <tr><td class="rank">9º</td><td>Taiga <span class="club">Rush</span></td><td class="total">4</td></tr>
-            <tr><td class="rank">10º</td><td>Sora <span class="club">Arcade</span></td><td class="total">3</td></tr>
-            <tr><td class="rank">11º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">1</td></tr>
-            <tr><td class="rank">12º</td><td>Rui <span class="club">Afterdark</span></td><td class="total">0</td></tr>
+            <tr><td class="rank">1º</td><td>Adam <span class="club">Pandora</span></td><td class="total">133</td></tr>
+            <tr><td class="rank">2º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">92</td></tr>
+            <tr><td class="rank">3º</td><td>Reki <span class="club">Wave</span></td><td class="total">66</td></tr>
+            <tr><td class="rank">4º</td><td>Joe <span class="club">Rush</span></td><td class="total">65</td></tr>
+            <tr><td class="rank">5º</td><td>Souta <span class="club">Prism</span></td><td class="total">44</td></tr>
+            <tr><td class="rank">6º</td><td>Reagan <span class="club">Pandora</span></td><td class="total">43</td></tr>
+            <tr><td class="rank">7º</td><td>Tôru <span class="club">Wave</span></td><td class="total">38</td></tr>
+            <tr><td class="rank">8º</td><td>Taisei <span class="club">Pandora</span></td><td class="total">28</td></tr>
+            <tr><td class="rank">9º</td><td>Taiga <span class="club">Rush</span></td><td class="total">27</td></tr>
+            <tr><td class="rank">10º</td><td>Haru <span class="club">Wave</span></td><td class="total">17</td></tr>
+            <tr><td class="rank">11º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">14</td></tr>
+            <tr><td class="rank">12º</td><td>Rui <span class="club">Afterdark</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">12º</td><td>Saori <span class="club">Wave</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">14º</td><td>Mei <span class="club">Prism</span></td><td class="total">3</td></tr>
           </tbody></table>
         </div>
         <div class="standings-card"><h3>Race</h3><p>Duas baterias classificatórias e uma final.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Snow <span class="club">Wave</span></td><td class="total">25</td></tr>
-            <tr><td class="rank">2º</td><td>Joe <span class="club">Rush</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">3º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">15</td></tr>
-            <tr><td class="rank">4º</td><td>Bianca <span class="club">Rush</span></td><td class="total">12</td></tr>
-            <tr><td class="rank">5º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">10</td></tr>
-            <tr><td class="rank">6º</td><td>Seiji <span class="club">Pandora</span></td><td class="total">8</td></tr>
-            <tr><td class="rank">7º</td><td>Ryo <span class="club">Prism</span></td><td class="total">6</td></tr>
-            <tr><td class="rank">8º</td><td>Riku <span class="club">Arcade</span></td><td class="total">5</td></tr>
-            <tr><td class="rank">9º</td><td>Saori <span class="club">Wave</span></td><td class="total">4</td></tr>
-            <tr><td class="rank">10º</td><td>Akira <span class="club">Arcade</span></td><td class="total">3</td></tr>
-            <tr><td class="rank">11º</td><td>Zen <span class="club">Afterdark</span></td><td class="total">1</td></tr>
-            <tr><td class="rank">12º</td><td>Mei <span class="club">Prism</span></td><td class="total">0</td></tr>
+            <tr><td class="rank">1º</td><td>Joe <span class="club">Rush</span></td><td class="total">110</td></tr>
+            <tr><td class="rank">2º</td><td>Snow <span class="club">Wave</span></td><td class="total">100</td></tr>
+            <tr><td class="rank">3º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">99</td></tr>
+            <tr><td class="rank">4º</td><td>Bianca <span class="club">Rush</span></td><td class="total">71</td></tr>
+            <tr><td class="rank">5º</td><td>Saori <span class="club">Wave</span></td><td class="total">49</td></tr>
+            <tr><td class="rank">6º</td><td>Seiji <span class="club">Pandora</span></td><td class="total">45</td></tr>
+            <tr><td class="rank">7º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">44</td></tr>
+            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">39</td></tr>
+            <tr><td class="rank">9º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">10º</td><td>Zen <span class="club">Afterdark</span></td><td class="total">14</td></tr>
+            <tr><td class="rank">11º</td><td>Reki <span class="club">Wave</span></td><td class="total">10</td></tr>
+            <tr><td class="rank">12º</td><td>Mei <span class="club">Prism</span></td><td class="total">7</td></tr>
+            <tr><td class="rank">13º</td><td>Haru <span class="club">Wave</span></td><td class="total">6</td></tr>
           </tbody></table>
         </div>
         <div class="standings-card"><h3>Hybrid</h3><p>Uma descida; a posição de chegada entra na nota final.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Snow <span class="club">Wave</span></td><td class="total">25</td></tr>
-            <tr><td class="rank">2º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">3º</td><td>Reki <span class="club">Wave</span></td><td class="total">15</td></tr>
-            <tr><td class="rank">4º</td><td>Adam <span class="club">Pandora</span></td><td class="total">12</td></tr>
-            <tr><td class="rank">5º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">10</td></tr>
-            <tr><td class="rank">6º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">8</td></tr>
-            <tr><td class="rank">7º</td><td>Gou <span class="club">Rush</span></td><td class="total">6</td></tr>
-            <tr><td class="rank">8º</td><td>Genji <span class="club">Arcade</span></td><td class="total">5</td></tr>
-            <tr><td class="rank">9º</td><td>Sora <span class="club">Arcade</span></td><td class="total">4</td></tr>
-            <tr><td class="rank">10º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">3</td></tr>
-            <tr><td class="rank">11º</td><td>Taiga <span class="club">Rush</span></td><td class="total">1</td></tr>
-            <tr><td class="rank">12º</td><td>Ryo <span class="club">Prism</span></td><td class="total">0</td></tr>
+            <tr><td class="rank">1º</td><td>Reki <span class="club">Wave</span></td><td class="total">110</td></tr>
+            <tr><td class="rank">2º</td><td>Adam <span class="club">Pandora</span></td><td class="total">106</td></tr>
+            <tr><td class="rank">3º</td><td>Snow <span class="club">Wave</span></td><td class="total">93</td></tr>
+            <tr><td class="rank">4º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">82</td></tr>
+            <tr><td class="rank">5º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">69</td></tr>
+            <tr><td class="rank">6º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">40</td></tr>
+            <tr><td class="rank">7º</td><td>Gou <span class="club">Rush</span></td><td class="total">39</td></tr>
+            <tr><td class="rank">8º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">10º</td><td>Saori <span class="club">Wave</span></td><td class="total">10</td></tr>
+            <tr><td class="rank">11º</td><td>Taiga <span class="club">Rush</span></td><td class="total">9</td></tr>
+            <tr><td class="rank">12º</td><td>Tôru <span class="club">Wave</span></td><td class="total">8</td></tr>
           </tbody></table>
         </div>
+      </div>
+
+      <h3 class="sec-h">Resultados por etapa</h3>
+      <div class="etapas">
+        <details class="etapa" open><summary><b>Etapa 6 · Nagoya</b><span>vencedora: Wave (84)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Wave 84</b> · Pandora 82 · Rush 68 · Prism 61 · Afterdark 23</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Tôru <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Joe <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Haru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Joe <small>Rush</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Saori <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Bianca <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Reki <small>Wave</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Ryo <small>Prism</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Mei <small>Prism</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Reki <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Gou <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Tôru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Ryo <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Taiga <small>Rush</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">3</span></li></ol></div></div></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 5 · Kyoto</b><span>vencedora: Pandora (86)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Pandora 86</b> · Wave 76 · Rush 64 · Prism 59 · Afterdark 33</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Reki <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Adam <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Tôru <small>Wave</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Joe <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Joe <small>Rush</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Bianca <small>Rush</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Saori <small>Wave</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Haru <small>Wave</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Ryo <small>Prism</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Mei <small>Prism</small></span><span class="v">3</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Reki <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Saori <small>Wave</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Ryo <small>Prism</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Taiga <small>Rush</small></span><span class="v">3</span></li></ol></div></div></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 4 · Kawasaki</b><span>vencedora: Wave (99)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Wave 99</b> · Pandora 86 · Rush 45 · Prism 45 · <s>Arcade 33</s> · Afterdark 13</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Reki <small>Wave</small></span><span class="v">18</span></li><li class="void"><span class="p">3º</span><span class="a">Genji <small>Arcade</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Joe <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Haru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li class="void"><span class="p">9º</span><span class="a">Sora <small>Arcade</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Mei <small>Prism</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">0</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Joe <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Bianca <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Saori <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Ryo <small>Prism</small></span><span class="v">4</span></li><li class="void"><span class="p">10º</span><span class="a">Riku <small>Arcade</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">1</span></li><li class="void"><span class="p">12º</span><span class="a">Akira <small>Arcade</small></span><span class="v">0</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Reki <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">10</span></li><li class="void"><span class="p">6º</span><span class="a">Genji <small>Arcade</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Ryo <small>Prism</small></span><span class="v">4</span></li><li class="void"><span class="p">10º</span><span class="a">Sora <small>Arcade</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Taiga <small>Rush</small></span><span class="v">0</span></li></ol></div></div><p class="etapa-teams" style="margin-top:10px">Pontos de atletas da Arcade anulados após a desclassificação.</p></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 3 · Sapporo</b><span>vencedora: Pandora (86)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Pandora 86</b> · Wave 78 · Prism 54 · Rush 42 · <s>Arcade 38</s> · Afterdark 23</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">18</span></li><li class="void"><span class="p">3º</span><span class="a">Genji <small>Arcade</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Reki <small>Wave</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Reagan <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Souta <small>Prism</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Joe <small>Rush</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Sora <small>Arcade</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Taiga <small>Rush</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Haru <small>Wave</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">0</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Joe <small>Rush</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Bianca <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Ryo <small>Prism</small></span><span class="v">10</span></li><li class="void"><span class="p">6º</span><span class="a">Riku <small>Arcade</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Saori <small>Wave</small></span><span class="v">3</span></li><li class="void"><span class="p">11º</span><span class="a">Akira <small>Arcade</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Mei <small>Prism</small></span><span class="v">0</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Reki <small>Wave</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">10</span></li><li class="void"><span class="p">6º</span><span class="a">Genji <small>Arcade</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Gou <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Ryo <small>Prism</small></span><span class="v">3</span></li><li class="void"><span class="p">11º</span><span class="a">Sora <small>Arcade</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Taiga <small>Rush</small></span><span class="v">0</span></li></ol></div></div><p class="etapa-teams" style="margin-top:10px">Pontos de atletas da Arcade anulados após a desclassificação.</p></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 2 · Osaka</b><span>vencedora: Pandora (95)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Pandora 95</b> · Wave 93 · Rush 46 · Prism 38 · <s>Arcade 28</s> · Afterdark 21</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Reki <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Reagan <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Joe <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Souta <small>Prism</small></span><span class="v">8</span></li><li class="void"><span class="p">7º</span><span class="a">Genji <small>Arcade</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Sora <small>Arcade</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Taiga <small>Rush</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Tôru <small>Wave</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">0</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Joe <small>Rush</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Bianca <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Ryo <small>Prism</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Riku <small>Arcade</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Saori <small>Wave</small></span><span class="v">4</span></li><li class="void"><span class="p">10º</span><span class="a">Akira <small>Arcade</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Mei <small>Prism</small></span><span class="v">0</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Reki <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Snow <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Adam <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Genji <small>Arcade</small></span><span class="v">5</span></li><li class="void"><span class="p">9º</span><span class="a">Sora <small>Arcade</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Taiga <small>Rush</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Ryo <small>Prism</small></span><span class="v">0</span></li></ol></div></div><p class="etapa-teams" style="margin-top:10px">Pontos de atletas da Arcade anulados após a desclassificação.</p></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 1 · Yokohama</b><span>vencedora: Pandora (88)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Pandora 88</b> · Wave 83 · Rush 56 · Prism 46 · <s>Arcade 25</s> · Afterdark 23</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Reagan <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Joe <small>Rush</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Souta <small>Prism</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Tôru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Saori <small>Wave</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Genji <small>Arcade</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Taiga <small>Rush</small></span><span class="v">4</span></li><li class="void"><span class="p">10º</span><span class="a">Sora <small>Arcade</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">0</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Joe <small>Rush</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Bianca <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Ryo <small>Prism</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Riku <small>Arcade</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Saori <small>Wave</small></span><span class="v">4</span></li><li class="void"><span class="p">10º</span><span class="a">Akira <small>Arcade</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Mei <small>Prism</small></span><span class="v">0</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Reki <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Adam <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li class="void"><span class="p">8º</span><span class="a">Genji <small>Arcade</small></span><span class="v">5</span></li><li class="void"><span class="p">9º</span><span class="a">Sora <small>Arcade</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">3</span></li><li><span class="p">11º</span><span class="a">Taiga <small>Rush</small></span><span class="v">1</span></li><li><span class="p">12º</span><span class="a">Ryo <small>Prism</small></span><span class="v">0</span></li></ol></div></div><p class="etapa-teams" style="margin-top:10px">Pontos de atletas da Arcade anulados após a desclassificação.</p></div>
+        </details>
       </div>
     </section>
 
     <!-- ===== CALENDÁRIO ===== -->
     <section id="p-calendar" role="tabpanel" aria-labelledby="t-calendar" hidden>
-      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. A primeira aconteceu em Yokohama; as próximas sedes e datas serão anunciadas pela organização.</p></div><span class="status">1 de 8 concluída</span></div>
+      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. As sedes das duas últimas etapas serão anunciadas pela organização.</p></div><span class="status">6 de 8 concluídas</span></div>
       <div class="calendar-grid">
-        <div class="round"><span class="number">01</span><div><b>Yokohama · concluída</b><small>Resultados disponíveis em Classificação · data não informada</small></div></div>
-        <div class="round"><span class="number">02</span><div><b>Etapa 2</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">03</span><div><b>Etapa 3</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">04</span><div><b>Etapa 4</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">05</span><div><b>Etapa 5</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">06</span><div><b>Etapa 6</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">07</span><div><b>Etapa 7</b><small>Data e cidade a confirmar</small></div></div>
-        <div class="round"><span class="number">08</span><div><b>Etapa 8</b><small>Data e cidade a confirmar</small></div></div>
+        <div class="round done"><span class="number">01</span><div><b>Yokohama</b><small>Concluída · vencedora: Pandora (88 pts)</small></div></div>
+        <div class="round done"><span class="number">02</span><div><b>Osaka</b><small>Concluída · vencedora: Pandora (95 pts)</small></div></div>
+        <div class="round done"><span class="number">03</span><div><b>Sapporo</b><small>Concluída · vencedora: Pandora (86 pts)</small></div></div>
+        <div class="round done"><span class="number">04</span><div><b>Kawasaki · Steel Yard</b><small>Concluída · vencedora: Wave (99 pts)</small></div></div>
+        <div class="round done"><span class="number">05</span><div><b>Kyoto · circuito histórico</b><small>Concluída · vencedora: Pandora (86 pts)</small></div></div>
+        <div class="round done"><span class="number">06</span><div><b>Nagoya · estação abandonada</b><small>Concluída · vencedora: Wave (84 pts)</small></div></div>
+        <div class="round next"><span class="number">07</span><div><b>Etapa 7</b><small>Sede e data a confirmar</small></div></div>
+        <div class="round next"><span class="number">08</span><div><b>Etapa 8 · final</b><small>Sede e data a confirmar</small></div></div>
       </div>
-      <div class="notice-card"><h3>Programação de cada etapa</h3><p>As três provas acontecem em cada cidade. O calendário detalhado, as sedes e os horários de transmissão serão divulgados aqui.</p></div>
+      <div class="notice-card"><h3>Pausa na temporada</h3><p>Depois da etapa de Kawasaki, a S-League suspendeu as competições por sete dias para apurar denúncias de manipulação de resultados. A temporada foi retomada em Kyoto, já com cinco equipes.</p></div>
     </section>
 
     <!-- ===== GLOSSÁRIO ===== -->
@@ -536,8 +650,8 @@
         <div class="term"><div class="term-top"><dt>Zona técnica</dt><span class="chip comp">competição</span></div><dd>É um trecho da Hybrid com obstáculos e mais de uma forma de passar. Uma linha simples pode ser rápida; uma linha difícil pode render uma nota maior. O atleta decide quanto risco vale a pena assumir sem perder tempo demais.</dd></div>
         <div class="term"><div class="term-top"><dt>Vácuo (drafting)</dt><span class="chip comp">competição</span></div><dd>Na Race, um atleta pode seguir bem perto de quem está à frente para enfrentar menos resistência do ar. Ele aproveita esse momento para guardar velocidade e tentar uma ultrapassagem quando surgir espaço.</dd></div>
         <div class="term"><div class="term-top"><dt>Falta</dt><span class="chip comp">competição</span></div><dd>Atletas podem acabar se esbarrando quando descem juntos, especialmente na Race. Derrubar ou atingir alguém de propósito para ganhar posição é falta e pode ser punido pela organização.</dd></div>
-        <div class="term"><div class="term-top"><dt>Classificatória</dt><span class="chip comp">competição</span></div><dd>É a fase que escolhe quem vai disputar uma final. Na Race, os 12 atletas são divididos em duas baterias; os três primeiros de cada uma avançam. No Street e na Hybrid, todos fazem a prova e a classificação sai diretamente do resultado, sem uma final separada.</dd></div>
-        <div class="term"><div class="term-top"><dt>Bateria</dt><span class="chip comp">competição</span></div><dd>É cada uma das duas corridas da classificatória da Race. Seis atletas largam juntos, e os três primeiros de cada bateria garantem uma vaga na final. Vencer a bateria também dá vantagem na posição de largada da final.</dd></div>
+        <div class="term"><div class="term-top"><dt>Classificatória</dt><span class="chip comp">competição</span></div><dd>É a fase que escolhe quem vai disputar uma final. Na Race, os 10 atletas são divididos em duas baterias de cinco; os três primeiros de cada uma avançam. No Street e na Hybrid, todos fazem a prova e a classificação sai diretamente do resultado, sem uma final separada.</dd></div>
+        <div class="term"><div class="term-top"><dt>Bateria</dt><span class="chip comp">competição</span></div><dd>É cada uma das duas corridas da classificatória da Race. Cinco atletas largam juntos, e os três primeiros de cada bateria garantem uma vaga na final. Vencer a bateria também dá vantagem na posição de largada da final.</dd></div>
         <div class="term"><div class="term-top"><dt>Grid</dt><span class="chip comp">competição</span></div><dd>É a ordem em que os atletas se posicionam para largar na Race. Na final, os vencedores das baterias largam à frente. Por isso, a primeira corrida importa mesmo para quem já conseguiu se classificar.</dd></div>
         <div class="term"><div class="term-top"><dt>Nota da prova</dt><span class="chip comp">competição</span></div><dd>No Street, a melhor das duas runs é somada aos dois melhores best tricks entre quatro tentativas: as três notas podem chegar a <b>300</b>. Na Hybrid, a nota vai de <b>0 a 100</b> e combina manobras, escolha do percurso e posição de chegada. Essas notas ordenam os atletas na prova; os pontos do campeonato vêm depois, de acordo com a colocação. Na Race não há nota: vale a ordem de chegada.</dd></div>
         <div class="term"><div class="term-top"><dt>Pontos de campeonato</dt><span class="chip comp">competição</span></div><dd>São dados <b>depois</b> que a colocação da prova está definida. Quem fica em 1º recebe 25 pontos; quem fica em 2º recebe 18, e assim por diante. Esses pontos entram na classificação individual daquela modalidade e também na soma da equipe. Uma nota de 90 na Hybrid, por exemplo, não vira 90 pontos na temporada.</dd></div>
@@ -547,13 +661,28 @@
         <div class="term"><div class="term-top"><dt>Escalação</dt><span class="chip comp">competição</span></div><dd>É a escolha de quem disputa cada prova em uma etapa. Cada time tem cinco atletas: quatro competem e um fica na reserva. São dois representantes por prova, e cada atleta pode participar de no máximo duas provas na mesma etapa.</dd></div>
         <div class="term"><div class="term-top"><dt>Título por Equipes</dt><span class="chip comp">competição</span></div><dd>É o troféu do time que somar mais pontos ao longo das oito etapas. Contam os resultados de seus atletas no Street, na Race e na Hybrid. Por isso, vencer com uma estrela só pode não bastar: o desempenho do elenco inteiro faz diferença.</dd></div>
         <div class="term"><div class="term-top"><dt>DNF</dt><span class="chip comp">competição</span></div><dd>Sigla de <i>Did Not Finish</i>, em inglês: “não terminou”. Aparece quando um atleta não consegue completar a prova. Nesse caso, ele não recebe pontos de campeonato por aquela participação.</dd></div>
+        <div class="term"><div class="term-top"><dt>W.O.</dt><span class="chip comp">competição</span></div><dd>Abreviação de <i>walkover</i>. Quando uma equipe não entra na pista para disputar uma prova, ela perde por W.O. e não soma pontos naquela participação.</dd></div>
+        <div class="term"><div class="term-top"><dt>Comissão disciplinar</dt><span class="chip comp">competição</span></div><dd>É o grupo da S-League que apura a conduta de atletas e equipes, dentro e fora da pista. Ela pode aplicar advertências, suspensões e, nos casos mais graves, banimentos.</dd></div>
+        <div class="term"><div class="term-top"><dt>Afastamento preventivo</dt><span class="chip comp">competição</span></div><dd>Durante um processo, a comissão disciplinar pode tirar um atleta de uma etapa antes da decisão final. Se a punição for confirmada, esse período conta como parte dela.</dd></div>
+        <div class="term"><div class="term-top"><dt>Suspensão</dt><span class="chip comp">competição</span></div><dd>É a proibição de competir por um número de etapas. O atleta suspenso pode treinar com a equipe, mas não entra na escalação nem fica na área dos atletas durante as provas.</dd></div>
+        <div class="term"><div class="term-top"><dt>Desclassificação</dt><span class="chip comp">competição</span></div><dd>É a exclusão de uma equipe do restante da temporada. Todos os pontos dela são anulados. Os resultados dos atletas das outras equipes nas etapas já disputadas continuam valendo.</dd></div>
       </dl>
       <p class="noresult" id="noresult" hidden>Nenhum termo encontrado.</p>
     </section>
 
     <!-- mural da torcida -->
     <section class="comments" aria-label="Mural da torcida">
-      <p class="h">💬 mural da torcida <span class="count">· 152 comentários</span></p>
+      <p class="h">💬 mural da torcida <span class="count">· 4.912 comentários</span></p>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pandoracrown</span> <span class="t">dez pontos na frente faltando duas etapas. podem ir chorando no cantinho 👑</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ azul_ate_morrer</span> <span class="t"><span class="re">em resposta a @ pandoracrown:</span> dez pontos é uma hybrid ruim de vcs, amor. e o capitão volta na próxima 🌊</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pixelzinho</span> <span class="t">oficialmente parei de torcer pra time desclassificado. agora sou wave e ninguém me tira 👾➡️🌊</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ arcade_raiz</span> <span class="t"><span class="re">em resposta a @ pixelzinho:</span> traidor... (eu tb tô assistindo a wave mas não conta pra ninguém)</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ cherry_fc</span> <span class="t">duas vitórias seguidas na street e ainda tem gente dizendo que ômega não aguenta pressão 💎</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ rush_raiz</span> <span class="t">a rush fez mais ponto que a pandora na race de nagoya e ninguém tá falando disso 🐍</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ snowflamefiles</span> <span class="t">o reki líder da hybrid. a prova do snow. eu não vou falar nada. só vou arquivar ∞</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ primo_do_shadow</span> <span class="t">afterdark em quinto mas com os melhores looks da liga. prioridades 🦇</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ carol_2008</span> <span class="t">gente o open ainda não abriu??? meu skate tá pronto desde o começo da temporada</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ BoletoVencido</span> <span class="t">mais duas etapas. meu coração não aguenta e meu chefe também não aguenta mais eu vendo live no trabalho</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pandora_nation</span> <span class="t">bem-vindos a mais uma temporada de Pandora no topo 🌹 já podem ir se acostumando</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ arcade_raiz</span> <span class="t"><span class="re">em resposta a @ pandora_nation:</span> 👾 fala isso de novo no fim da temporada kkk a derrota vem</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ betateam_real</span> <span class="t">to mto ansiosa pra essa temporada e pra ver meus favs arrasandooooo</span></div></div>
@@ -572,18 +701,44 @@
   <div class="disc">Projeto ficcional: S-League, seus times e atletas fazem parte de <b>Manual de Sobrevivência para Ômegas</b>.</div>
 </footer>
 
+
+<dialog class="news-dialog" id="news-dialog" aria-label="Comunicados oficiais">
+  <button type="button" class="news-close" aria-label="Fechar">×</button>
+  <div class="news-body">
+    <p class="news-eyebrow">Sala de imprensa · S-League</p>
+    <h2>Comunicados oficiais</h2>
+    <div class="notices">
+    <article class="notice">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Comunicado oficial</span></p>
+      <h3>Arcade desclassificada da temporada 2026</h3>
+      <p>A S-League concluiu a investigação sobre manipulação de resultados e confirmou o envolvimento de <b>Genji</b> e do <b>empresário da Arcade</b>, que intimidaram e ofereceram pagamento a atletas de diferentes equipes para alterar desempenhos na pista. Os dois estão <b>banidos definitivamente</b> da liga. Como não é possível medir o impacto nas etapas anteriores, a <b>Arcade está desclassificada</b> do restante da temporada e todos os seus pontos foram anulados. Os resultados dos atletas das demais equipes continuam válidos.</p>
+    </article>
+    <article class="notice info">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Regulamento</span></p>
+      <h3>Novo formato a partir da etapa 5</h3>
+      <p>Com cinco equipes na disputa, cada prova passa a ter <b>10 atletas</b>. A tabela de pontos de campeonato vai do 1º ao <b>10º lugar</b>, e a classificatória da Race é disputada em duas baterias de cinco. As regras das provas não mudaram.</p>
+    </article>
+    <article class="notice disc">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Comissão disciplinar</span></p>
+      <h3>Snow liberado para a etapa 7</h3>
+      <p>O capitão da Wave foi suspenso por duas etapas pelo incidente em Kawasaki. O afastamento preventivo em Kyoto contou como a primeira, e a suspensão foi cumprida em Nagoya. O atleta volta a competir na <b>etapa 7</b>.</p>
+    </article>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="open-dialog" id="open-dialog" aria-label="Inscrições para o Open Circuit">
   <button class="open-close" type="button" aria-label="Fechar anúncio do Open">×</button>
   <div id="open-campaign">
     <div class="campaign">
-      <p class="eyebrow">● Inscrições abertas · Pré-temporada 2026</p>
+      <p class="eyebrow">● Pré-inscrição · Open Circuit 2027</p>
       <h2 id="open-title">Seu skate. Sua chance. O Open.</h2>
       <p class="lead" id="open-description">Os times da S-League estão de olho na próxima temporada. <b>Mostre o que você sabe fazer.</b> Seu desempenho no Open pode render um convite para as seletivas.</p>
     </div>
     <div class="lower">
       <ul class="campaign-points"><li>Street</li><li>Race</li><li>Hybrid</li><li>Uma pista para se mostrar</li></ul>
       <div class="actions">
-        <button class="open-button" type="button" id="open-registration">Quero me inscrever ↗</button>
+        <button class="open-button" type="button" id="open-registration">Quero fazer a pré-inscrição ↗</button>
         <button class="open-secondary" type="button" id="open-how">Como funciona?</button>
       </div>
       <p class="fine">Participar do Open pode levar a uma seletiva; a contratação depende de cada equipe.</p>
@@ -648,7 +803,6 @@
       var q=document.getElementById('q'); q.value='Open Circuit'; q.dispatchEvent(new Event('input'));
       document.getElementById('p-giria').scrollIntoView({block:'start'});
     });
-    try{if(!sessionStorage.getItem('sl-open-seen')){sessionStorage.setItem('sl-open-seen','1');setTimeout(show,950);}}catch(e){}
   })();
 
   (function(){
@@ -679,7 +833,7 @@
       panels.forEach(function(p,j){ p.hidden=j!==k; });
       if(updateUrl) tabs[k].scrollIntoView({block:'nearest',inline:'nearest'});
       try{ localStorage.setItem('sl-section',slugs[k]); }catch(e){}
-      if(updateUrl && history.replaceState) history.replaceState(null,'','#'+slugs[k]);
+      if(updateUrl && history.replaceState){ try{ history.replaceState(null,'','#'+slugs[k]); }catch(e){} }
     }
     tabs.forEach(function(t,j){
       t.addEventListener('click',function(){ select(j,true); });
@@ -716,6 +870,15 @@
       });
       none.hidden = shown>0;
     });
+  })();
+</script>
+<script>
+  (function(){
+    var dlg=document.getElementById('news-dialog'), opener=document.querySelector('[data-news-dialog]');
+    if(!dlg || !opener || !dlg.showModal) return;
+    opener.addEventListener('click',function(){ if(!dlg.open) dlg.showModal(); dlg.scrollTop=0; });
+    dlg.querySelector('.news-close').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
   })();
 </script>
 </body>
