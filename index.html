@@ -6,7 +6,7 @@
 <title>Portal S-League</title>
 <meta name="description" content="Portal oficial da S-League. Temporada 2026: equipes, modalidades, regulamento, classificação e calendário do circuito profissional.">
 <meta property="og:title" content="Portal S-League">
-<meta property="og:description" content="Temporada 2026: cinco equipes na disputa, oito etapas e três provas por cidade. Reta final da S-League.">
+<meta property="og:description" content="Temporada 2026 encerrada: a Wave é campeã da S-League. Votação do Mundial All-Stars aberta.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -326,6 +326,69 @@
   .round.done b{color:var(--ink);}
   .round.next{border-style:dashed;}
 
+
+  /* promo cta + campeã */
+  .promo-cta-wrap{margin:16px 0 0;}
+  .promo-cta{display:inline-block; font:700 14px var(--display); text-transform:uppercase; text-decoration:none; color:#10162b; background:#f5c542; border:2px solid #10162b; border-radius:5px; padding:11px 17px; box-shadow:4px 4px 0 #ff2f74;}
+  .promo-cta:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #ff2f74;}
+  .promo-cta:focus-visible{outline:3px solid #fff; outline-offset:3px;}
+  .badge-champ{display:inline-block; font:700 10.5px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#7a5300; background:#ffe9a8; border:1px solid #f5c542; border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:middle;}
+  .champ-tag{font:700 10px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#7a5300; background:#ffe9a8; border-radius:999px; padding:2px 7px; margin-left:6px; white-space:nowrap;}
+  .title-card.champ{border-top:3px solid #f5c542;}
+
+  /* all-stars */
+  .as-hero{position:relative; overflow:hidden; padding:26px 26px 24px; border-radius:12px; color:#fff; border:2px solid #f5c542; box-shadow:6px 6px 0 #2b5bff;
+    background:radial-gradient(circle at 92% 15%,rgba(255,47,116,.55) 0,transparent 40%),linear-gradient(135deg,#0d1430 0%,#1c2a6b 55%,#2b1d5c 100%);}
+  .as-hero::after{content:"ALL-STARS"; position:absolute; right:-20px; bottom:-38px; font:700 clamp(4.5rem,16vw,8rem)/1 var(--display); color:rgba(255,255,255,.06); transform:rotate(-8deg); pointer-events:none;}
+  .as-hero>*{position:relative; z-index:1;}
+  .as-kicker{display:inline-block; font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#10162b; background:#f5c542; padding:6px 9px; margin:0 0 14px; transform:skew(-7deg);}
+  .as-hero h2{font:700 clamp(1.8rem,6vw,2.6rem)/1.02 var(--display); text-transform:uppercase; margin:0 0 12px; text-shadow:3px 3px 0 #ff2f74;}
+  .as-lead{color:#e8ecff; font-size:15px; line-height:1.55; max-width:52ch; margin:0 0 16px;}
+  .as-lead b{color:#f5c542;}
+  .as-chips{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px; padding:0; list-style:none;}
+  .as-chips li{font:700 11px var(--mono); text-transform:uppercase; color:#f3f5ff; border:1px solid #6a76b3; padding:6px 8px; transform:skew(-5deg);}
+  .as-counter{margin:0; font:500 13px var(--mono); color:#c9d1ff;}
+  .as-counter b{font:700 1.4rem var(--display); color:#fff; margin-right:4px;}
+  .as-rules{margin-top:16px;}
+  .as-voted{margin:16px 0 0; padding:13px 16px; border-radius:12px; border:1px solid #f5c542; background:color-mix(in srgb,#f5c542 14%,var(--surface)); font-size:14px; color:var(--ink);}
+  .as-group{margin-top:22px;}
+  .as-group h4{font:700 .82rem var(--display); letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin:0 0 10px;}
+  .as-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  .as-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:14px 14px 13px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px var(--shadow); cursor:pointer; font:inherit; transition:transform .12s ease,border-color .12s ease;}
+  .as-card:hover:not(:disabled){transform:translateY(-2px); border-color:var(--accent);}
+  .as-card:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .as-card:disabled{cursor:not-allowed; opacity:.55;}
+  .as-card[aria-pressed="true"]{border:2px solid #f5c542; background:color-mix(in srgb,#f5c542 12%,var(--surface)); opacity:1;}
+  .as-sym{font-size:22px; line-height:1;}
+  .as-name{font:700 1.05rem var(--display); margin-top:4px;}
+  .as-team{font:600 11px var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--accent-ink); display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+  .as-cap{color:var(--hot);}
+  .as-stat{font-size:12px; color:var(--muted);}
+  .as-check{position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:700 13px var(--display); color:#10162b; background:#f5c542; opacity:0; transform:scale(.6); transition:all .12s ease;}
+  .as-card[aria-pressed="true"] .as-check{opacity:1; transform:scale(1);}
+  .as-bar{position:sticky; bottom:12px; z-index:5; margin-top:22px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px 12px 18px; background:#10162b; color:#fff; border:2px solid #f5c542; border-radius:10px; box-shadow:5px 5px 0 #2b5bff;}
+  .as-bar span{font:700 14px var(--display); text-transform:uppercase;}
+  .as-submit{font:700 14px var(--display); text-transform:uppercase; border:2px solid #10162b; border-radius:5px; padding:10px 15px; background:#f5c542; color:#10162b; cursor:pointer; box-shadow:3px 3px 0 #ff2f74;}
+  .as-submit:disabled{background:#5b6280; color:#c9cde0; box-shadow:none; cursor:not-allowed;}
+  .as-submit:focus-visible{outline:3px solid #fff; outline-offset:3px;}
+
+  .vote-dialog{border:2px solid #f5c542; padding:0; background:#10162b; color:#fff; max-width:min(560px,calc(100vw - 24px)); max-height:92vh; width:100%; border-radius:9px; overflow:auto; box-shadow:9px 9px 0 #2b5bff,0 30px 80px rgba(0,0,0,.5);}
+  .vote-dialog::backdrop{background:rgba(4,4,17,.83); backdrop-filter:blur(4px);}
+  .vote-panel{padding:28px 28px 26px; background:radial-gradient(circle at 95% 10%,rgba(255,47,116,.35) 0,transparent 45%),linear-gradient(160deg,#10162b 0%,#1c2a6b 100%);}
+  .vote-kicker{display:inline-block; font:700 11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#10162b; background:#f5c542; padding:6px 9px; margin:0 45px 14px 0; transform:skew(-7deg);}
+  .vote-panel h2{font:700 clamp(1.6rem,6vw,2.2rem)/1.05 var(--display); text-transform:uppercase; margin:0 0 10px;}
+  .vote-panel p{color:#dfe4ff; font-size:14px; margin:0 0 12px;}
+  .vote-list{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:7px;}
+  .vote-list li{display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid #4c5894; border-radius:8px; font:700 15px var(--display);}
+  .vote-list li small{font:600 11px var(--mono); color:#c9d1ff; text-transform:uppercase; margin-left:auto;}
+  .vote-actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .vote-primary{font:700 14px var(--display); text-transform:uppercase; border:2px solid #10162b; border-radius:5px; padding:12px 18px; background:#f5c542; color:#10162b; cursor:pointer; box-shadow:4px 4px 0 #ff2f74;}
+  .vote-secondary{font:600 13px var(--body); color:#f5c542; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+  .vote-close{position:absolute; top:14px; right:14px; z-index:2; width:37px; height:37px; border:2px solid #fff; border-radius:50%; color:#fff; background:#10162b; font-size:23px; line-height:1; cursor:pointer;}
+  .vote-primary:focus-visible,.vote-secondary:focus-visible,.vote-close:focus-visible{outline:3px solid #f5c542; outline-offset:3px;}
+  .vote-mark{font:700 3rem var(--display); color:#f5c542; margin-bottom:6px;}
+  .vote-fine{font-size:12px!important; color:#aab3e0!important;}
+
   @media (max-width:520px){
     .open-strip{align-items:flex-start; flex-direction:column;}
     .open-dialog .campaign,.open-dialog .lower,.open-dialog .form-panel,.open-dialog .result-panel{padding-inline:20px;}
@@ -359,11 +422,12 @@
   <!-- SEASON PROMO -->
   <section class="promo" aria-label="Nova temporada">
     <div class="inner">
-      <p class="ey">Temporada · 2026 <span class="live"><span class="pulse" aria-hidden="true"></span>Etapa 6 concluída · Nagoya</span></p>
-      <h1>Faltam duas etapas. O título segue aberto.</h1>
-      <p>Cinco times seguem na disputa por quatro títulos. A Pandora lidera o troféu de Equipes com 523 pontos, 10 à frente da Wave.</p>
+      <p class="ey">Temporada · 2026 <span class="live"><span class="pulse" aria-hidden="true"></span>Temporada encerrada · Wave campeã</span></p>
+      <h1>A Wave é campeã da S-League 2026.</h1>
+      <p>Com 719 pontos, a Wave conquista o troféu de Equipes 23 pontos à frente da Pandora. Agora, a torcida escolhe quem vai defender o Japão no Mundial All-Stars, na França.</p>
+      <p class="promo-cta-wrap"><a class="promo-cta" href="#all-stars">Votar no All-Stars ↗</a></p>
       <div class="stats">
-        <div class="stat"><div class="n">6/8</div><div class="l">Etapas</div></div>
+        <div class="stat"><div class="n">8/8</div><div class="l">Etapas</div></div>
         <div class="stat"><div class="n">5</div><div class="l">Times</div></div>
         <div class="stat"><div class="n">3</div><div class="l">Provas</div></div>
         <div class="stat"><div class="n">4</div><div class="l">Títulos</div></div>
@@ -388,7 +452,7 @@
 
 
   <aside class="news-strip" aria-label="Comunicados oficiais">
-    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Comunicado oficial · S-League</p><h2>Arcade desclassificada da temporada</h2><p>Leia também: novo formato das provas e decisão da comissão disciplinar.</p></div>
+    <div><p class="kicker"><span class="signal" aria-hidden="true"></span>Comunicado oficial · S-League</p><h2>🏆 Wave é campeã da temporada 2026</h2><p>Leia também: campeões individuais, votação do All-Stars e a nota sobre relacionamentos entre atletas.</p></div>
     <button type="button" class="news-button" data-news-dialog>Ler comunicados ↗</button>
   </aside>
 
@@ -396,6 +460,7 @@
     <button class="tab" id="t-league" role="tab" aria-selected="true" aria-controls="p-league">A Liga</button>
     <button class="tab" id="t-teams" role="tab" aria-selected="false" aria-controls="p-teams">Times</button>
     <button class="tab" id="t-standings" role="tab" aria-selected="false" aria-controls="p-standings">Classificação</button>
+    <button class="tab" id="t-allstars" role="tab" aria-selected="false" aria-controls="p-allstars">All-Stars ★</button>
     <button class="tab" id="t-calendar" role="tab" aria-selected="false" aria-controls="p-calendar">Calendário</button>
     <button class="tab" id="t-giria" role="tab" aria-selected="false" aria-controls="p-giria">Glossário</button>
   </nav>
@@ -471,10 +536,10 @@
 
     <!-- ===== TIMES ===== -->
     <section id="p-teams" role="tabpanel" aria-labelledby="t-teams" hidden>
-      <div class="season-head"><div><h2>Os times</h2><p>Cinco equipes seguem na disputa da temporada 2026. A Arcade foi desclassificada após a investigação de manipulação de resultados.</p></div><span class="status">5 na disputa</span></div>
+      <div class="season-head"><div><h2>Os times</h2><p>Cinco equipes terminaram a temporada 2026, e a Wave ficou com o título. A Arcade foi desclassificada após a investigação de manipulação de resultados.</p></div><span class="status">Temporada encerrada</span></div>
       <div class="teams">
         <div class="team"><div class="sym" aria-hidden="true">👑</div><div><div class="n">Pandora</div><div class="cap">Capitão · Adam</div><div class="d">Atual campeã da S-League, a Pandora reúne alguns dos maiores talentos do circuito nacional e internacional. Com alto investimento, elenco de elite e uma cultura voltada para resultados, a equipe chega a cada temporada com a mesma expectativa: permanecer no topo.</div></div></div>
-        <div class="team"><div class="sym" aria-hidden="true">🌊</div><div><div class="n">Wave</div><div class="cap">Capitão · Snow</div><div class="d">A Wave combina velocidade, técnica e versatilidade em um elenco capaz de competir em diferentes modalidades. Conhecida por grandes desempenhos individuais, a equipe entra na nova temporada em busca de maior consistência e força coletiva.</div></div></div>
+        <div class="team"><div class="sym" aria-hidden="true">🌊</div><div><div class="n">Wave <span class="badge-champ">🏆 Campeã 2026</span></div><div class="cap">Capitão · Snow</div><div class="d">A Wave combina velocidade, técnica e versatilidade em um elenco capaz de competir em diferentes modalidades. Conhecida por grandes desempenhos individuais, a equipe entra na nova temporada em busca de maior consistência e força coletiva.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">💎</div><div><div class="n">Prism</div><div class="cap">Capitão · Cherry</div><div class="d">Precisão, estratégia e inovação definem a Prism. A equipe aposta em preparação técnica rigorosa e leitura de pista para transformar pequenos detalhes em vantagem, mantendo um dos estilos mais controlados e refinados da S-League.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">🐍</div><div><div class="n">Rush</div><div class="cap">Capitão · Joe</div><div class="d">Potência, intensidade e coragem fazem parte da identidade da Rush. É uma equipe agressiva na pista, que prefere assumir riscos e disputar espaço a esperar pelo erro dos adversários.</div></div></div>
         <div class="team"><div class="sym" aria-hidden="true">🦇</div><div><div class="n">Afterdark</div><div class="cap">Capitão · Shadow</div><div class="d">A Afterdark transformou competição em espetáculo. Com uma identidade visual marcante e um estilo ousado e imprevisível, a equipe é conhecida por performances que chamam atenção antes, durante e depois da largada.</div></div></div>
@@ -484,83 +549,83 @@
 
     <!-- ===== CLASSIFICAÇÃO ===== -->
     <section id="p-standings" role="tabpanel" aria-labelledby="t-standings" hidden>
-      <div class="season-head"><div><h2>Classificação</h2><p>Resultados após seis das oito etapas. Os pontos de cada atleta também entram na soma da sua equipe.</p></div><span class="status">Etapa 6 de 8</span></div>
+      <div class="season-head"><div><h2>Classificação</h2><p>Classificação final da temporada 2026, depois das oito etapas. Os pontos de cada atleta também entram na soma da sua equipe.</p></div><span class="status">Temporada encerrada</span></div>
       <div class="standings-card">
         <h3>Título por Equipes</h3>
         <p>Cada equipe soma os pontos de seus dois atletas no Street, dois na Race e dois na Hybrid, etapa por etapa.</p>
         <div class="standings-scroll"><table>
-          <caption>Classificação de equipes após a etapa de Nagoya. A Arcade foi desclassificada e seus pontos das etapas 1 a 4 foram anulados.</caption>
-          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipe</th><th scope="col" class="num">E1</th><th scope="col" class="num">E2</th><th scope="col" class="num">E3</th><th scope="col" class="num">E4</th><th scope="col" class="num">E5</th><th scope="col" class="num">E6</th><th scope="col">Total</th></tr></thead>
+          <caption>Classificação final de equipes da temporada 2026. A Arcade foi desclassificada e seus pontos das etapas 1 a 4 foram anulados.</caption>
+          <thead><tr><th scope="col">Pos.</th><th scope="col">Equipe</th><th scope="col" class="num">E1</th><th scope="col" class="num">E2</th><th scope="col" class="num">E3</th><th scope="col" class="num">E4</th><th scope="col" class="num">E5</th><th scope="col" class="num">E6</th><th scope="col" class="num">E7</th><th scope="col" class="num">E8</th><th scope="col">Total</th></tr></thead>
           <tbody>
-            <tr><td class="rank">1º</td><td>Pandora</td><td class="num">88</td><td class="num">95</td><td class="num">86</td><td class="num">86</td><td class="num">86</td><td class="num">82</td><td class="total">523</td></tr>
-            <tr><td class="rank">2º</td><td>Wave</td><td class="num">83</td><td class="num">93</td><td class="num">78</td><td class="num">99</td><td class="num">76</td><td class="num">84</td><td class="total">513</td></tr>
-            <tr><td class="rank">3º</td><td>Rush</td><td class="num">56</td><td class="num">46</td><td class="num">42</td><td class="num">45</td><td class="num">64</td><td class="num">68</td><td class="total">321</td></tr>
-            <tr><td class="rank">4º</td><td>Prism</td><td class="num">46</td><td class="num">38</td><td class="num">54</td><td class="num">45</td><td class="num">59</td><td class="num">61</td><td class="total">303</td></tr>
-            <tr><td class="rank">5º</td><td>Afterdark</td><td class="num">23</td><td class="num">21</td><td class="num">23</td><td class="num">13</td><td class="num">33</td><td class="num">23</td><td class="total">136</td></tr>
-            <tr class="dsq"><td class="rank">—</td><td>Arcade</td><td class="num struck">25</td><td class="num struck">28</td><td class="num struck">38</td><td class="num struck">33</td><td class="num">—</td><td class="num">—</td><td class="total">anulado</td></tr>
+            <tr><td class="rank">1º</td><td>Wave <span class="champ-tag">🏆 Campeã</span></td><td class="num">83</td><td class="num">93</td><td class="num">78</td><td class="num">99</td><td class="num">76</td><td class="num">84</td><td class="num">98</td><td class="num">108</td><td class="total">719</td></tr>
+            <tr><td class="rank">2º</td><td>Pandora</td><td class="num">88</td><td class="num">95</td><td class="num">86</td><td class="num">86</td><td class="num">86</td><td class="num">82</td><td class="num">91</td><td class="num">82</td><td class="total">696</td></tr>
+            <tr><td class="rank">3º</td><td>Rush</td><td class="num">56</td><td class="num">46</td><td class="num">42</td><td class="num">45</td><td class="num">64</td><td class="num">68</td><td class="num">54</td><td class="num">50</td><td class="total">425</td></tr>
+            <tr><td class="rank">4º</td><td>Prism</td><td class="num">46</td><td class="num">38</td><td class="num">54</td><td class="num">45</td><td class="num">59</td><td class="num">61</td><td class="num">44</td><td class="num">50</td><td class="total">397</td></tr>
+            <tr><td class="rank">5º</td><td>Afterdark</td><td class="num">23</td><td class="num">21</td><td class="num">23</td><td class="num">13</td><td class="num">33</td><td class="num">23</td><td class="num">31</td><td class="num">28</td><td class="total">195</td></tr>
+            <tr class="dsq"><td class="rank">—</td><td>Arcade</td><td class="num struck">25</td><td class="num struck">28</td><td class="num struck">38</td><td class="num struck">33</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="total">anulado</td></tr>
           </tbody>
         </table></div>
       </div>
 
-      <h3 class="sec-h">Líderes dos títulos</h3>
+      <h3 class="sec-h">Campeões da temporada</h3>
       <div class="title-grid">
-        <div class="title-card"><b>Equipes</b><div class="lead">Pandora · 523</div><span class="gap">Wave a 10 pontos</span></div>
-        <div class="title-card"><b>Street</b><div class="lead">Adam · 133</div><span class="gap">Cherry Blossom a 41 pontos</span></div>
-        <div class="title-card"><b>Race</b><div class="lead">Joe · 110</div><span class="gap">Snow a 10 pontos</span></div>
-        <div class="title-card"><b>Hybrid</b><div class="lead">Reki · 110</div><span class="gap">Adam a 4 pontos</span></div>
+        <div class="title-card champ"><b>🏆 Equipes</b><div class="lead">Wave · 719</div><span class="gap">Vice: Pandora, 696 pontos</span></div>
+        <div class="title-card champ"><b>🏆 Street</b><div class="lead">Adam · 183</div><span class="gap">Vice: Cherry Blossom, 125 pontos</span></div>
+        <div class="title-card champ"><b>🏆 Race</b><div class="lead">Snow · 150</div><span class="gap">Vice: Joe, 146 pontos</span></div>
+        <div class="title-card champ"><b>🏆 Hybrid</b><div class="lead">Reki · 160</div><span class="gap">Vice: Snow, 129 pontos</span></div>
       </div>
 
       <h3 class="sec-h">Classificação individual por prova</h3>
-      <p class="intro">Pontos de campeonato acumulados em cada prova até a etapa 6. Os pontos dos atletas da Arcade foram anulados e não aparecem aqui. As colocações dos demais atletas nas etapas 1 a 4 continuam valendo como foram disputadas.</p>
+      <p class="intro">Pontos de campeonato acumulados em cada prova nas oito etapas. Os pontos dos atletas da Arcade foram anulados e não aparecem aqui. As colocações dos demais atletas nas etapas 1 a 4 continuam valendo como foram disputadas.</p>
       <div class="individual-grid">
         <div class="standings-card"><h3>Street</h3><p>Duas runs e quatro tentativas de best trick por atleta.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Adam <span class="club">Pandora</span></td><td class="total">133</td></tr>
-            <tr><td class="rank">2º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">92</td></tr>
-            <tr><td class="rank">3º</td><td>Reki <span class="club">Wave</span></td><td class="total">66</td></tr>
-            <tr><td class="rank">4º</td><td>Joe <span class="club">Rush</span></td><td class="total">65</td></tr>
-            <tr><td class="rank">5º</td><td>Souta <span class="club">Prism</span></td><td class="total">44</td></tr>
-            <tr><td class="rank">6º</td><td>Reagan <span class="club">Pandora</span></td><td class="total">43</td></tr>
-            <tr><td class="rank">7º</td><td>Tôru <span class="club">Wave</span></td><td class="total">38</td></tr>
-            <tr><td class="rank">8º</td><td>Taisei <span class="club">Pandora</span></td><td class="total">28</td></tr>
-            <tr><td class="rank">9º</td><td>Taiga <span class="club">Rush</span></td><td class="total">27</td></tr>
-            <tr><td class="rank">10º</td><td>Haru <span class="club">Wave</span></td><td class="total">17</td></tr>
-            <tr><td class="rank">11º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">14</td></tr>
-            <tr><td class="rank">12º</td><td>Rui <span class="club">Afterdark</span></td><td class="total">6</td></tr>
-            <tr><td class="rank">12º</td><td>Saori <span class="club">Wave</span></td><td class="total">6</td></tr>
+            <tr><td class="rank">1º</td><td>Adam 🏆 <span class="club">Pandora</span></td><td class="total">183</td></tr>
+            <tr><td class="rank">2º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">125</td></tr>
+            <tr><td class="rank">3º</td><td>Joe <span class="club">Rush</span></td><td class="total">85</td></tr>
+            <tr><td class="rank">4º</td><td>Reki <span class="club">Wave</span></td><td class="total">66</td></tr>
+            <tr><td class="rank">5º</td><td>Tôru <span class="club">Wave</span></td><td class="total">63</td></tr>
+            <tr><td class="rank">6º</td><td>Taisei <span class="club">Pandora</span></td><td class="total">58</td></tr>
+            <tr><td class="rank">7º</td><td>Souta <span class="club">Prism</span></td><td class="total">56</td></tr>
+            <tr><td class="rank">8º</td><td>Reagan <span class="club">Pandora</span></td><td class="total">43</td></tr>
+            <tr><td class="rank">9º</td><td>Taiga <span class="club">Rush</span></td><td class="total">37</td></tr>
+            <tr><td class="rank">10º</td><td>Saori <span class="club">Wave</span></td><td class="total">24</td></tr>
+            <tr><td class="rank">11º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">22</td></tr>
+            <tr><td class="rank">12º</td><td>Haru <span class="club">Wave</span></td><td class="total">17</td></tr>
+            <tr><td class="rank">13º</td><td>Rui <span class="club">Afterdark</span></td><td class="total">12</td></tr>
             <tr><td class="rank">14º</td><td>Mei <span class="club">Prism</span></td><td class="total">3</td></tr>
           </tbody></table>
         </div>
         <div class="standings-card"><h3>Race</h3><p>Duas baterias classificatórias e uma final.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Joe <span class="club">Rush</span></td><td class="total">110</td></tr>
-            <tr><td class="rank">2º</td><td>Snow <span class="club">Wave</span></td><td class="total">100</td></tr>
-            <tr><td class="rank">3º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">99</td></tr>
-            <tr><td class="rank">4º</td><td>Bianca <span class="club">Rush</span></td><td class="total">71</td></tr>
-            <tr><td class="rank">5º</td><td>Saori <span class="club">Wave</span></td><td class="total">49</td></tr>
-            <tr><td class="rank">6º</td><td>Seiji <span class="club">Pandora</span></td><td class="total">45</td></tr>
-            <tr><td class="rank">7º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">44</td></tr>
-            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">39</td></tr>
-            <tr><td class="rank">9º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">10º</td><td>Zen <span class="club">Afterdark</span></td><td class="total">14</td></tr>
-            <tr><td class="rank">11º</td><td>Reki <span class="club">Wave</span></td><td class="total">10</td></tr>
-            <tr><td class="rank">12º</td><td>Mei <span class="club">Prism</span></td><td class="total">7</td></tr>
+            <tr><td class="rank">1º</td><td>Snow 🏆 <span class="club">Wave</span></td><td class="total">150</td></tr>
+            <tr><td class="rank">2º</td><td>Joe <span class="club">Rush</span></td><td class="total">146</td></tr>
+            <tr><td class="rank">3º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">126</td></tr>
+            <tr><td class="rank">4º</td><td>Bianca <span class="club">Rush</span></td><td class="total">91</td></tr>
+            <tr><td class="rank">5º</td><td>Saori <span class="club">Wave</span></td><td class="total">76</td></tr>
+            <tr><td class="rank">6º</td><td>Seiji <span class="club">Pandora</span></td><td class="total">59</td></tr>
+            <tr><td class="rank">7º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">57</td></tr>
+            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">50</td></tr>
+            <tr><td class="rank">9º</td><td>Zen <span class="club">Afterdark</span></td><td class="total">22</td></tr>
+            <tr><td class="rank">10º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">18</td></tr>
+            <tr><td class="rank">11º</td><td>Mei <span class="club">Prism</span></td><td class="total">13</td></tr>
+            <tr><td class="rank">12º</td><td>Reki <span class="club">Wave</span></td><td class="total">10</td></tr>
             <tr><td class="rank">13º</td><td>Haru <span class="club">Wave</span></td><td class="total">6</td></tr>
           </tbody></table>
         </div>
         <div class="standings-card"><h3>Hybrid</h3><p>Uma descida; a posição de chegada entra na nota final.</p>
           <table><thead><tr><th scope="col">Pos.</th><th scope="col">Atleta · equipe</th><th scope="col">Pts</th></tr></thead><tbody>
-            <tr><td class="rank">1º</td><td>Reki <span class="club">Wave</span></td><td class="total">110</td></tr>
-            <tr><td class="rank">2º</td><td>Adam <span class="club">Pandora</span></td><td class="total">106</td></tr>
-            <tr><td class="rank">3º</td><td>Snow <span class="club">Wave</span></td><td class="total">93</td></tr>
-            <tr><td class="rank">4º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">82</td></tr>
-            <tr><td class="rank">5º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">69</td></tr>
-            <tr><td class="rank">6º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">40</td></tr>
-            <tr><td class="rank">7º</td><td>Gou <span class="club">Rush</span></td><td class="total">39</td></tr>
-            <tr><td class="rank">8º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">18</td></tr>
-            <tr><td class="rank">10º</td><td>Saori <span class="club">Wave</span></td><td class="total">10</td></tr>
-            <tr><td class="rank">11º</td><td>Taiga <span class="club">Rush</span></td><td class="total">9</td></tr>
+            <tr><td class="rank">1º</td><td>Reki 🏆 <span class="club">Wave</span></td><td class="total">160</td></tr>
+            <tr><td class="rank">2º</td><td>Snow <span class="club">Wave</span></td><td class="total">129</td></tr>
+            <tr><td class="rank">3º</td><td>Adam <span class="club">Pandora</span></td><td class="total">128</td></tr>
+            <tr><td class="rank">4º</td><td>Cherry Blossom <span class="club">Prism</span></td><td class="total">104</td></tr>
+            <tr><td class="rank">5º</td><td>Dominik <span class="club">Pandora</span></td><td class="total">99</td></tr>
+            <tr><td class="rank">6º</td><td>Shadow <span class="club">Afterdark</span></td><td class="total">56</td></tr>
+            <tr><td class="rank">7º</td><td>Gou <span class="club">Rush</span></td><td class="total">51</td></tr>
+            <tr><td class="rank">8º</td><td>Ryo <span class="club">Prism</span></td><td class="total">28</td></tr>
+            <tr><td class="rank">9º</td><td>Nao <span class="club">Afterdark</span></td><td class="total">26</td></tr>
+            <tr><td class="rank">10º</td><td>Taiga <span class="club">Rush</span></td><td class="total">15</td></tr>
+            <tr><td class="rank">11º</td><td>Saori <span class="club">Wave</span></td><td class="total">10</td></tr>
             <tr><td class="rank">12º</td><td>Tôru <span class="club">Wave</span></td><td class="total">8</td></tr>
           </tbody></table>
         </div>
@@ -568,7 +633,15 @@
 
       <h3 class="sec-h">Resultados por etapa</h3>
       <div class="etapas">
-        <details class="etapa" open><summary><b>Etapa 6 · Nagoya</b><span>vencedora: Wave (84)</span></summary>
+        <details class="etapa" open><summary><b>Etapa 8 · Tóquio</b><span>vencedora: Wave (108)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Wave 108</b> · Pandora 82 · Rush 50 · Prism 50 · Afterdark 28</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Tôru <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Saori <small>Wave</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Joe <small>Rush</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Joe <small>Rush</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Saori <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Bianca <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Ryo <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Mei <small>Prism</small></span><span class="v">3</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Reki <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Snow <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Adam <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Ryo <small>Prism</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Taiga <small>Rush</small></span><span class="v">3</span></li></ol></div></div></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 7 · Shizuoka</b><span>vencedora: Wave (98)</span></summary>
+          <div class="etapa-body"><p class="etapa-teams"><b>Wave 98</b> · Pandora 91 · Rush 54 · Prism 44 · Afterdark 31</p>
+          <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Adam <small>Pandora</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Joe <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Tôru <small>Wave</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Saori <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Snow <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Joe <small>Rush</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Saori <small>Wave</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Bianca <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Ryo <small>Prism</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Mei <small>Prism</small></span><span class="v">3</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Reki <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Snow <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Adam <small>Pandora</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Gou <small>Rush</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Ryo <small>Prism</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Taiga <small>Rush</small></span><span class="v">3</span></li></ol></div></div></div>
+        </details>
+        <details class="etapa"><summary><b>Etapa 6 · Nagoya</b><span>vencedora: Wave (84)</span></summary>
           <div class="etapa-body"><p class="etapa-teams"><b>Wave 84</b> · Pandora 82 · Rush 68 · Prism 61 · Afterdark 23</p>
           <div class="etapa-grid"><div><h4>Street</h4><ol><li><span class="p">1º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Tôru <small>Wave</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Joe <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Taisei <small>Pandora</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Haru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Souta <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Taiga <small>Rush</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Rui <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Race</h4><ol><li><span class="p">1º</span><span class="a">Joe <small>Rush</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Saori <small>Wave</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Bianca <small>Rush</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Reki <small>Wave</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Ryo <small>Prism</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Seiji <small>Pandora</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Mei <small>Prism</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Zen <small>Afterdark</small></span><span class="v">3</span></li></ol></div><div><h4>Hybrid</h4><ol><li><span class="p">1º</span><span class="a">Reki <small>Wave</small></span><span class="v">25</span></li><li><span class="p">2º</span><span class="a">Adam <small>Pandora</small></span><span class="v">18</span></li><li><span class="p">3º</span><span class="a">Dominik <small>Pandora</small></span><span class="v">15</span></li><li><span class="p">4º</span><span class="a">Cherry Blossom <small>Prism</small></span><span class="v">12</span></li><li><span class="p">5º</span><span class="a">Gou <small>Rush</small></span><span class="v">10</span></li><li><span class="p">6º</span><span class="a">Tôru <small>Wave</small></span><span class="v">8</span></li><li><span class="p">7º</span><span class="a">Ryo <small>Prism</small></span><span class="v">6</span></li><li><span class="p">8º</span><span class="a">Shadow <small>Afterdark</small></span><span class="v">5</span></li><li><span class="p">9º</span><span class="a">Taiga <small>Rush</small></span><span class="v">4</span></li><li><span class="p">10º</span><span class="a">Nao <small>Afterdark</small></span><span class="v">3</span></li></ol></div></div></div>
         </details>
@@ -595,9 +668,43 @@
       </div>
     </section>
 
+    <!-- ===== ALL-STARS ===== -->
+    <section id="p-allstars" role="tabpanel" aria-labelledby="t-allstars" hidden>
+      <div class="as-hero">
+        <p class="as-kicker">Mundial All-Stars · França</p>
+        <h2>Escolha a seleção do Japão</h2>
+        <p class="as-lead">A seleção japonesa terá <b>sete atletas</b>: seis titulares e um reserva. Como campeã da S-League, a <b>Wave</b> garante o técnico e indica dois atletas. <b>As outras cinco vagas são decididas por você.</b></p>
+        <ul class="as-chips"><li>7 vagas</li><li>Técnico · Ken (Wave)</li><li>2 indicados pela Wave</li><li>5 pelo voto popular</li></ul>
+        <p class="as-counter"><b id="as-total">3.482.117</b> votos registrados</p>
+      </div>
+
+      <div class="standings-card as-rules">
+        <h3>Como votar</h3>
+        <ul class="fmt">
+          <li>Escolha até <b>cinco atletas</b>, de qualquer equipe, e confirme o voto.</li>
+          <li>Cada torcedor pode votar <b>uma vez por dia</b>.</li>
+          <li>Se um atleta votado for indicado pela Wave, a vaga passa para o próximo mais votado.</li>
+          <li>O resultado oficial será anunciado pela S-League ao fim da votação.</li>
+        </ul>
+      </div>
+
+      <p class="as-voted" id="as-voted" hidden></p>
+
+        <div class="as-group"><h4>🌊 Wave</h4><div class="as-grid"><button type="button" class="as-card" data-athlete="Reki" data-team="Wave" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🌊</span><span class="as-name">Reki</span><span class="as-team">Wave</span><span class="as-stat">Campeão da Hybrid · 160 pts</span></button><button type="button" class="as-card" data-athlete="Snow" data-team="Wave" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🌊</span><span class="as-name">Snow</span><span class="as-team">Wave<span class="as-cap">Capitão</span></span><span class="as-stat">Campeão da Race · 150 pts</span></button><button type="button" class="as-card" data-athlete="Saori" data-team="Wave" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🌊</span><span class="as-name">Saori</span><span class="as-team">Wave</span><span class="as-stat">Race · 76 pts</span></button><button type="button" class="as-card" data-athlete="Tôru" data-team="Wave" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🌊</span><span class="as-name">Tôru</span><span class="as-team">Wave</span><span class="as-stat">Street · 63 pts</span></button><button type="button" class="as-card" data-athlete="Haru" data-team="Wave" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🌊</span><span class="as-name">Haru</span><span class="as-team">Wave</span><span class="as-stat">Street · 17 pts</span></button></div></div>
+        <div class="as-group"><h4>👑 Pandora</h4><div class="as-grid"><button type="button" class="as-card" data-athlete="Adam" data-team="Pandora" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">👑</span><span class="as-name">Adam</span><span class="as-team">Pandora<span class="as-cap">Capitão</span></span><span class="as-stat">Campeão da Street · 183 pts</span></button><button type="button" class="as-card" data-athlete="Dominik" data-team="Pandora" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">👑</span><span class="as-name">Dominik</span><span class="as-team">Pandora</span><span class="as-stat">Race · 126 pts</span></button><button type="button" class="as-card" data-athlete="Taisei" data-team="Pandora" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">👑</span><span class="as-name">Taisei</span><span class="as-team">Pandora</span><span class="as-stat">Street · 58 pts</span></button><button type="button" class="as-card" data-athlete="Seiji" data-team="Pandora" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">👑</span><span class="as-name">Seiji</span><span class="as-team">Pandora</span><span class="as-stat">Race · 59 pts</span></button><button type="button" class="as-card" data-athlete="Reagan" data-team="Pandora" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">👑</span><span class="as-name">Reagan</span><span class="as-team">Pandora</span><span class="as-stat">Street · 43 pts</span></button></div></div>
+        <div class="as-group"><h4>🐍 Rush</h4><div class="as-grid"><button type="button" class="as-card" data-athlete="Joe" data-team="Rush" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🐍</span><span class="as-name">Joe</span><span class="as-team">Rush<span class="as-cap">Capitão</span></span><span class="as-stat">Vice da Race · 146 pts</span></button><button type="button" class="as-card" data-athlete="Bianca" data-team="Rush" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🐍</span><span class="as-name">Bianca</span><span class="as-team">Rush</span><span class="as-stat">Race · 91 pts</span></button><button type="button" class="as-card" data-athlete="Gou" data-team="Rush" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🐍</span><span class="as-name">Gou</span><span class="as-team">Rush</span><span class="as-stat">Hybrid · 51 pts</span></button><button type="button" class="as-card" data-athlete="Taiga" data-team="Rush" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🐍</span><span class="as-name">Taiga</span><span class="as-team">Rush</span><span class="as-stat">Street · 37 pts</span></button></div></div>
+        <div class="as-group"><h4>💎 Prism</h4><div class="as-grid"><button type="button" class="as-card" data-athlete="Cherry Blossom" data-team="Prism" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">💎</span><span class="as-name">Cherry Blossom</span><span class="as-team">Prism<span class="as-cap">Capitão</span></span><span class="as-stat">Vice da Street · 125 pts</span></button><button type="button" class="as-card" data-athlete="Souta" data-team="Prism" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">💎</span><span class="as-name">Souta</span><span class="as-team">Prism</span><span class="as-stat">Street · 56 pts</span></button><button type="button" class="as-card" data-athlete="Ryo" data-team="Prism" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">💎</span><span class="as-name">Ryo</span><span class="as-team">Prism</span><span class="as-stat">Race · 50 pts</span></button><button type="button" class="as-card" data-athlete="Mei" data-team="Prism" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">💎</span><span class="as-name">Mei</span><span class="as-team">Prism</span><span class="as-stat">Race · 13 pts</span></button></div></div>
+        <div class="as-group"><h4>🦇 Afterdark</h4><div class="as-grid"><button type="button" class="as-card" data-athlete="Shadow" data-team="Afterdark" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🦇</span><span class="as-name">Shadow</span><span class="as-team">Afterdark<span class="as-cap">Capitão</span></span><span class="as-stat">Race · 57 pts</span></button><button type="button" class="as-card" data-athlete="Nao" data-team="Afterdark" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🦇</span><span class="as-name">Nao</span><span class="as-team">Afterdark</span><span class="as-stat">Hybrid · 26 pts</span></button><button type="button" class="as-card" data-athlete="Rui" data-team="Afterdark" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🦇</span><span class="as-name">Rui</span><span class="as-team">Afterdark</span><span class="as-stat">Street · 12 pts</span></button><button type="button" class="as-card" data-athlete="Zen" data-team="Afterdark" aria-pressed="false"><span class="as-check" aria-hidden="true">✓</span><span class="as-sym" aria-hidden="true">🦇</span><span class="as-name">Zen</span><span class="as-team">Afterdark</span><span class="as-stat">Race · 22 pts</span></button></div></div>
+
+      <div class="as-bar" id="as-bar">
+        <span id="as-count">0/5 escolhidos</span>
+        <button type="button" class="as-submit" id="as-submit" disabled>Confirmar voto ↗</button>
+      </div>
+    </section>
+
     <!-- ===== CALENDÁRIO ===== -->
     <section id="p-calendar" role="tabpanel" aria-labelledby="t-calendar" hidden>
-      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. As sedes das duas últimas etapas serão anunciadas pela organização.</p></div><span class="status">6 de 8 concluídas</span></div>
+      <div class="season-head"><div><h2>Calendário 2026</h2><p>Oito etapas, com Street, Race e Hybrid em cada cidade. A temporada terminou com a final na Halo Arena, em Tóquio.</p></div><span class="status">8 de 8 concluídas</span></div>
       <div class="calendar-grid">
         <div class="round done"><span class="number">01</span><div><b>Yokohama</b><small>Concluída · vencedora: Pandora (88 pts)</small></div></div>
         <div class="round done"><span class="number">02</span><div><b>Osaka</b><small>Concluída · vencedora: Pandora (95 pts)</small></div></div>
@@ -605,10 +712,11 @@
         <div class="round done"><span class="number">04</span><div><b>Kawasaki · Steel Yard</b><small>Concluída · vencedora: Wave (99 pts)</small></div></div>
         <div class="round done"><span class="number">05</span><div><b>Kyoto · circuito histórico</b><small>Concluída · vencedora: Pandora (86 pts)</small></div></div>
         <div class="round done"><span class="number">06</span><div><b>Nagoya · estação abandonada</b><small>Concluída · vencedora: Wave (84 pts)</small></div></div>
-        <div class="round next"><span class="number">07</span><div><b>Etapa 7</b><small>Sede e data a confirmar</small></div></div>
-        <div class="round next"><span class="number">08</span><div><b>Etapa 8 · final</b><small>Sede e data a confirmar</small></div></div>
+        <div class="round done"><span class="number">07</span><div><b>Shizuoka · Fuji Fall</b><small>Concluída · vencedora: Wave (98 pts)</small></div></div>
+        <div class="round done"><span class="number">08</span><div><b>Tóquio · Halo Arena (final)</b><small>Concluída · vencedora: Wave (108 pts)</small></div></div>
       </div>
       <div class="notice-card"><h3>Pausa na temporada</h3><p>Depois da etapa de Kawasaki, a S-League suspendeu as competições por sete dias para apurar denúncias de manipulação de resultados. A temporada foi retomada em Kyoto, já com cinco equipes.</p></div>
+      <div class="notice-card"><h3>Final na Halo Arena</h3><p>A final estreou o sistema cinético da Halo Arena, em Tóquio: plataformas, túneis e pontes que se reconfiguram durante as provas. O regulamento falava apenas em "elementos dinâmicos", e o funcionamento só foi revelado na noite da final.</p></div>
     </section>
 
     <!-- ===== GLOSSÁRIO ===== -->
@@ -666,13 +774,26 @@
         <div class="term"><div class="term-top"><dt>Afastamento preventivo</dt><span class="chip comp">competição</span></div><dd>Durante um processo, a comissão disciplinar pode tirar um atleta de uma etapa antes da decisão final. Se a punição for confirmada, esse período conta como parte dela.</dd></div>
         <div class="term"><div class="term-top"><dt>Suspensão</dt><span class="chip comp">competição</span></div><dd>É a proibição de competir por um número de etapas. O atleta suspenso pode treinar com a equipe, mas não entra na escalação nem fica na área dos atletas durante as provas.</dd></div>
         <div class="term"><div class="term-top"><dt>Desclassificação</dt><span class="chip comp">competição</span></div><dd>É a exclusão de uma equipe do restante da temporada. Todos os pontos dela são anulados. Os resultados dos atletas das outras equipes nas etapas já disputadas continuam valendo.</dd></div>
+        <div class="term"><div class="term-top"><dt>Arena cinética</dt><span class="chip comp">competição</span></div><dd>Pista montada sobre braços hidráulicos, que muda de forma durante as provas: plataformas sobem e descem, vãos abrem e fecham e pontes trocam de lugar. Estreou na final da temporada 2026, na Halo Arena.</dd></div>
+        <div class="term"><div class="term-top"><dt>Mundial All-Stars</dt><span class="chip comp">competição</span></div><dd>Torneio internacional disputado depois da temporada, com seleções mistas de cada país. A do Japão tem sete atletas, seis titulares e um reserva, de equipes diferentes.</dd></div>
+        <div class="term"><div class="term-top"><dt>Voto popular</dt><span class="chip comp">competição</span></div><dd>Forma de escolher as vagas do All-Stars que não são indicadas pela equipe campeã. Cada torcedor escolhe até cinco atletas por voto, com um voto por dia.</dd></div>
       </dl>
       <p class="noresult" id="noresult" hidden>Nenhum termo encontrado.</p>
     </section>
 
     <!-- mural da torcida -->
     <section class="comments" aria-label="Mural da torcida">
-      <p class="h">💬 mural da torcida <span class="count">· 4.912 comentários</span></p>
+      <p class="h">💬 mural da torcida <span class="count">· 9.731 comentários</span></p>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ WaveWins</span> <span class="t">CAMPEÕES!!!! 🌊🏆 eu sabia desde yokohama. mentira, não sabia. EU TÔ CHORANDO</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ azul_ate_morrer</span> <span class="t"><span class="re">em resposta a @ pandoracrown:</span> lembra dos "dez pontos na frente faltando duas etapas"? então 🌊🏆</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pandoracrown</span> <span class="t">ano que vem a coroa volta. podem printar 👑</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ snowflamefiles</span> <span class="t">"reki, foi você." arquivado. emoldurado. tatuado ∞</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ rush_zica</span> <span class="t">votei no joe e no cherry 14 vezes. tenho 14 emails. não me julguem 🍵🌸</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ cherry_fc</span> <span class="t">MATCHABLOSSOM NA FRANÇA OU NADA 🌸🍵</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ miyabot</span> <span class="t">votem com consciência. e no reki.</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ primo_do_shadow</span> <span class="t">afterdark em quinto de novo mas o shadow chorou na premiação e eu chorei junto 🦇</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ naoeobruno</span> <span class="t">o site caiu duas vezes enquanto eu votava. a democracia é linda</span></div></div>
+      <div class="cmt"><span class="bub">💬</span><div><span class="u">@ BoletoVencido</span> <span class="t">a temporada acabou e eu fiquei sem propósito de vida. quando começa o mundial???</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pandoracrown</span> <span class="t">dez pontos na frente faltando duas etapas. podem ir chorando no cantinho 👑</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ azul_ate_morrer</span> <span class="t"><span class="re">em resposta a @ pandoracrown:</span> dez pontos é uma hybrid ruim de vcs, amor. e o capitão volta na próxima 🌊</span></div></div>
       <div class="cmt"><span class="bub">💬</span><div><span class="u">@ pixelzinho</span> <span class="t">oficialmente parei de torcer pra time desclassificado. agora sou wave e ninguém me tira 👾➡️🌊</span></div></div>
@@ -708,22 +829,56 @@
     <p class="news-eyebrow">Sala de imprensa · S-League</p>
     <h2>Comunicados oficiais</h2>
     <div class="notices">
+    <article class="notice disc">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Parabéns, campeã</span></p>
+      <h3>🏆 Wave é campeã da temporada 2026</h3>
+      <p>A S-League parabeniza a <b>Wave</b> pelo título por Equipes da temporada 2026. Com <b>719 pontos</b>, a equipe terminou <b>23 pontos à frente da Pandora</b>, depois de vencer as três últimas etapas: Nagoya, Shizuoka e a grande final em Tóquio. Na Halo Arena, a Wave chegou à Hybrid cinco pontos na frente e fechou a noite com dobradinha. Parabéns aos atletas Reki Kyan, Snow, Saori, Tôru e Haru, ao técnico Ken, ao assistente Sena e a toda a torcida azul. 🌊</p>
+    </article>
+    <article class="notice info">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Campeões individuais</span></p>
+      <h3>Os campeões das três provas</h3>
+      <p><b>Street:</b> Adam (Pandora), 183 pontos. Vice: Cherry Blossom (Prism), 125.<br><b>Race:</b> Snow (Wave), 150 pontos. Vice: Joe (Rush), 146.<br><b>Hybrid:</b> Reki Kyan (Wave), 160 pontos, na temporada de estreia. Vice: Snow (Wave), 129.</p>
+    </article>
+    <article class="notice">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Mundial All-Stars</span></p>
+      <h3>Votação aberta: escolha a seleção do Japão</h3>
+      <p>A seleção que vai ao <b>Mundial All-Stars, na França</b>, terá sete atletas: seis titulares e um reserva. Como campeã, a Wave garante o técnico e indica dois atletas. As <b>outras cinco vagas</b> serão decididas pelo voto do público. Vote na aba <b>All-Stars</b>.</p>
+    </article>
+    <article class="notice info">
+      <p class="src">[@ S-LEAGUE ™] <span class="flag">Nota de esclarecimento</span></p>
+      <h3>Relacionamentos entre atletas</h3>
+      <p>A S-League informa que as declarações recentes atribuídas à presidência foram mal interpretadas e não refletem qualquer intenção de restringir ou regulamentar relacionamentos entre atletas. A liga respeita a privacidade dos competidores e a autonomia de cada equipe para definir suas normas internas de conduta.</p>
+    </article>
     <article class="notice">
       <p class="src">[@ S-LEAGUE ™] <span class="flag">Comunicado oficial</span></p>
       <h3>Arcade desclassificada da temporada 2026</h3>
-      <p>A S-League concluiu a investigação sobre manipulação de resultados e confirmou o envolvimento de <b>Genji</b> e do <b>empresário da Arcade</b>, que intimidaram e ofereceram pagamento a atletas de diferentes equipes para alterar desempenhos na pista. Os dois estão <b>banidos definitivamente</b> da liga. Como não é possível medir o impacto nas etapas anteriores, a <b>Arcade está desclassificada</b> do restante da temporada e todos os seus pontos foram anulados. Os resultados dos atletas das demais equipes continuam válidos.</p>
-    </article>
-    <article class="notice info">
-      <p class="src">[@ S-LEAGUE ™] <span class="flag">Regulamento</span></p>
-      <h3>Novo formato a partir da etapa 5</h3>
-      <p>Com cinco equipes na disputa, cada prova passa a ter <b>10 atletas</b>. A tabela de pontos de campeonato vai do 1º ao <b>10º lugar</b>, e a classificatória da Race é disputada em duas baterias de cinco. As regras das provas não mudaram.</p>
-    </article>
-    <article class="notice disc">
-      <p class="src">[@ S-LEAGUE ™] <span class="flag">Comissão disciplinar</span></p>
-      <h3>Snow liberado para a etapa 7</h3>
-      <p>O capitão da Wave foi suspenso por duas etapas pelo incidente em Kawasaki. O afastamento preventivo em Kyoto contou como a primeira, e a suspensão foi cumprida em Nagoya. O atleta volta a competir na <b>etapa 7</b>.</p>
+      <p>A S-League concluiu a investigação sobre manipulação de resultados e confirmou o envolvimento de <b>Genji</b> e do <b>empresário da Arcade</b>, que intimidaram e ofereceram pagamento a atletas de diferentes equipes para alterar desempenhos na pista. Os dois estão <b>banidos definitivamente</b> da liga, e a <b>Arcade foi desclassificada</b>, com todos os seus pontos anulados.</p>
     </article>
     </div>
+  </div>
+</dialog>
+
+
+<dialog class="vote-dialog" id="vote-dialog" aria-label="Votação do Mundial All-Stars">
+  <button type="button" class="vote-close" aria-label="Fechar">×</button>
+  <div class="vote-panel" id="vote-confirm">
+    <p class="vote-kicker">Mundial All-Stars · França</p>
+    <h2>Confirma o seu voto?</h2>
+    <p>Você escolheu estes atletas para a seleção do Japão:</p>
+    <ul class="vote-list" id="vote-list"></ul>
+    <div class="vote-actions">
+      <button type="button" class="vote-primary" id="vote-ok">Confirmar voto ↗</button>
+      <button type="button" class="vote-secondary" id="vote-back">Voltar e mudar</button>
+    </div>
+  </div>
+  <div class="vote-panel vote-thanks" id="vote-thanks" hidden>
+    <div class="vote-mark" aria-hidden="true">✓</div>
+    <p class="vote-kicker">Voto registrado</p>
+    <h2>Obrigado por votar!</h2>
+    <p>Seu voto ajuda a escolher quem vai defender o Japão na França. A S-League agradece, e a seleção também. 🇯🇵</p>
+    <ul class="vote-list" id="vote-thanks-list"></ul>
+    <p class="vote-fine">Você pode votar de novo amanhã.</p>
+    <div class="vote-actions"><button type="button" class="vote-primary" id="vote-done">Fechar</button></div>
   </div>
 </dialog>
 
@@ -820,8 +975,8 @@
   })();
 
   (function(){
-    var ids=['league','teams','standings','calendar','giria'];
-    var slugs=['liga','times','classificacao','calendario','glossario'];
+    var ids=['league','teams','standings','allstars','calendar','giria'];
+    var slugs=['liga','times','classificacao','all-stars','calendario','glossario'];
     var tabs=ids.map(function(id){ return document.getElementById('t-'+id); });
     var panels=ids.map(function(id){ return document.getElementById('p-'+id); });
     function select(k, updateUrl){
@@ -879,6 +1034,64 @@
     opener.addEventListener('click',function(){ if(!dlg.open) dlg.showModal(); dlg.scrollTop=0; });
     dlg.querySelector('.news-close').addEventListener('click',function(){ dlg.close(); });
     dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  })();
+</script>
+<script>
+  (function(){
+    var MAX=5, KEY='sl-allstars-vote';
+    var cards=[].slice.call(document.querySelectorAll('.as-card'));
+    var count=document.getElementById('as-count'), submit=document.getElementById('as-submit');
+    var voted=document.getElementById('as-voted'), totalEl=document.getElementById('as-total');
+    var dlg=document.getElementById('vote-dialog');
+    var pConfirm=document.getElementById('vote-confirm'), pThanks=document.getElementById('vote-thanks');
+    var list=document.getElementById('vote-list'), tlist=document.getElementById('vote-thanks-list');
+    if(!cards.length || !dlg) return;
+    var picks=[], locked=false, total=3482117;
+    function fmt(n){ return n.toLocaleString('pt-BR'); }
+    function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+    function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); return v && v.date===today() ? v : null; }catch(e){ return null; } }
+    function save(){ try{ localStorage.setItem(KEY, JSON.stringify({date:today(), picks:picks})); }catch(e){} }
+    function teamOf(a){ for(var i=0;i<cards.length;i++){ if(cards[i].dataset.athlete===a) return cards[i].dataset.team; } return ''; }
+    function fill(ul){
+      ul.innerHTML='';
+      picks.forEach(function(a){ var li=document.createElement('li'); li.textContent=a; var s=document.createElement('small'); s.textContent=teamOf(a); li.appendChild(s); ul.appendChild(li); });
+    }
+    function render(){
+      count.textContent=locked ? 'Voto de hoje registrado' : picks.length+'/'+MAX+' escolhidos';
+      submit.disabled=locked || picks.length===0;
+      submit.textContent=locked ? 'Volte amanhã' : 'Confirmar voto ↗';
+      cards.forEach(function(c){
+        var on=picks.indexOf(c.dataset.athlete)>=0;
+        c.setAttribute('aria-pressed', on?'true':'false');
+        c.disabled=locked || (!on && picks.length>=MAX);
+      });
+      if(locked){ voted.hidden=false; voted.textContent='Você já votou hoje em: '+picks.join(', ')+'. Volte amanhã para votar de novo.'; }
+    }
+    cards.forEach(function(c){
+      c.addEventListener('click',function(){
+        if(locked) return;
+        var a=c.dataset.athlete, k=picks.indexOf(a);
+        if(k>=0) picks.splice(k,1); else if(picks.length<MAX) picks.push(a);
+        render();
+      });
+    });
+    submit.addEventListener('click',function(){
+      if(!picks.length || locked || !dlg.showModal) return;
+      fill(list); pConfirm.hidden=false; pThanks.hidden=true; dlg.showModal();
+    });
+    document.getElementById('vote-ok').addEventListener('click',function(){
+      save(); locked=true; total+=1; totalEl.textContent=fmt(total);
+      fill(tlist); pConfirm.hidden=true; pThanks.hidden=false; render();
+      document.getElementById('vote-done').focus();
+    });
+    document.getElementById('vote-back').addEventListener('click',function(){ dlg.close(); });
+    document.getElementById('vote-done').addEventListener('click',function(){ dlg.close(); });
+    dlg.querySelector('.vote-close').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+    var prev=load(); if(prev){ picks=prev.picks||[]; locked=true; }
+    totalEl.textContent=fmt(total);
+    setInterval(function(){ total+=Math.floor(Math.random()*9)+1; totalEl.textContent=fmt(total); }, 1800);
+    render();
   })();
 </script>
 </body>
